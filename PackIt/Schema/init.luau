@@ -10,13 +10,15 @@ export type _Versioning = e._Versioning
 export type Versioning = e.Versioning
 export type _SerOptions = e._SerOptions
 export type SerOptions = e.SerOptions
+export type SchemaTypes = e.SchemaTypes
 
 -- Dict
 export type DictData = e.DictData
 export type DictEntry = {
 	type: Variant|e.EntryType,
 	options: UnifiedEntryOptions?,
-	key: string
+	key: string|number,
+	schema: Schema?
 }
 
 export type SchematizedDict = e.SchematizedDict
@@ -32,6 +34,7 @@ export type DictLogical = {
 type DictSchemaProto = { 
 	_cache: {[number]: SchematizedDict},
 	_variants: {DictVariant},
+	_type: SchemaTypes,
 	_indexed: boolean?
 }
 
@@ -46,10 +49,12 @@ type DictMethods = {
 	Load: (self: DictVariant, data: buffer|DictData, options: SerOptions?) -> DictData,
 	Template: (self: DictVariant, options: Versioning?, lists: boolean?) -> DictData,
 	Serialize: (self: DictVariant, data: DictData, options: SerOptions?) -> buffer,
+	SubSchema: (self: DictVariant, key: string, options: Versioning?) -> Variant,
 	Bytes: (self: DictVariant, data: DictData, options: SerOptions?) -> number,
 	Logic: (self: DictVariant, options: Versioning?) -> SchematizedDict,
 	Variant: (self: DictVariant, version: number?) -> DictVariant,
 	Build: (self: DictVariant) -> DictVariant,
+	Type: (self: DictVariant) -> "Dict",
 
 	schema: (self: DictVariant, key: string, schema: Variant|Schema, options: e.SerOptions?) -> DictVariant,
 	tuple: (self: DictVariant, key: string, func: (tuple: TupleVariant) -> ()) -> DictVariant,
@@ -97,15 +102,17 @@ type TupleMethods = {
 	Load: (self: TupleVariant, data: buffer|ListData, options: SerOptions?) -> ListData,
 	Template: (self: TupleVariant, options: Versioning?, lists: boolean?) -> ListData,
 	Serialize: (self: TupleVariant, data: ListData, options: SerOptions?) -> buffer,
+	SubSchema: (self: TupleVariant, idx: number, options: Versioning?) -> Variant,
 	Bytes: (self: TupleVariant, data: ListData, options: SerOptions?) -> number,
 	Logic: (self: TupleVariant, options: Versioning?) -> SchematizedDict,
 	Variant: (self: TupleVariant, version: number?) -> TupleVariant,
 	Build: (self: TupleVariant) -> TupleVariant,
+	Type: (self: TupleVariant) -> "Tuple",
 
-	schema: (self: TupleVariant, schema: Variant|Schema, options: e.SerOptions?) -> TupleVariant,
-	tuple: (self: TupleVariant, func: (tuple: TupleVariant) -> ()) -> TupleVariant,
-	dict: (self: TupleVariant, func: (dict: DictVariant) -> ()) -> TupleVariant,
-	list: (self: TupleVariant, func: (list: ListVariant) -> ()) -> TupleVariant,
+	schema: (self: TupleVariant, schema: Variant|Schema, options: (e.SerOptions & TupleIndex)?) -> TupleVariant,
+	tuple: (self: TupleVariant, func: (tuple: TupleVariant) -> (), options: TupleIndex?) -> TupleVariant,
+	dict: (self: TupleVariant, func: (dict: DictVariant) -> (), options: TupleIndex?) -> TupleVariant,
+	list: (self: TupleVariant, func: (list: ListVariant) -> (), options: TupleIndex?) -> TupleVariant,
 
 	brickcolor: (self: TupleVariant, options: (e.EntryOptions & TupleIndex)?) -> TupleVariant,
 	varchar: (self: TupleVariant, options: (e.EntryOptions & TupleIndex)?) -> TupleVariant,
@@ -146,15 +153,17 @@ export type TupleVariant = typeof(setmetatable({} :: DictVariantProto, tuple_mt)
 -- List
 export type ListData = e.ListData
 export type ListLogical = {
+	options: UnifiedEntryOptions?,
 	type: Variant|e.EntryType?,
-	options: UnifiedEntryOptions?
+	schema: Schema?
 }
 
 export type SchematizedList = e.SchematizedList
 
 type ListSchemaProto = { 
 	_cache: {[number]: SchematizedList},
-	_variants: {ListVariant}
+	_variants: {ListVariant},
+	_type: SchemaTypes
 }
 
 type ListVariantProto = {
@@ -169,8 +178,10 @@ type ListMethods = {
 	Serialize: (self: ListVariant, data: ListData, options: SerOptions?) -> buffer,
 	Bytes: (self: ListVariant, data: ListData, options: SerOptions?) -> number,
 	Logic: (self: ListVariant, options: Versioning?) -> SchematizedList,
+	SubSchema: (self: ListVariant, options: Versioning?) -> Variant,
 	Variant: (self: ListVariant, version: number?) -> ListVariant,
 	Build: (self: ListVariant) -> ListVariant,
+	Type: (self: ListVariant) -> "List",
 
 	schema: (self: ListVariant, schema: Variant|Schema, options: e.SerOptions?) -> (),
 	tuple: (self: ListVariant, func: (tuple: TupleVariant) -> ()) -> ListVariant,
@@ -214,8 +225,8 @@ export type ListVariant = typeof(setmetatable({} :: ListVariantProto, list_mt))
 
 -- Utils
 export type Schematized = e.Schematized
-export type Variant = DictVariant|ListVariant
-export type Schema = DictSchema|ListSchema
+export type Variant = DictVariant|ListVariant|TupleVariant
+export type Schema = DictSchema|ListSchema|TupleSchema
 
 type Map = {[any]: {
 	_data: DictEntry,
@@ -296,6 +307,48 @@ local function mergeLatest(old: {[string]: any}?, new: {[string]: any}?)
 	return merged
 end
 
+function this.hasCycle(targetBase: any, currentBase: any, visited: {[any]: boolean}?): boolean
+	if not targetBase or not currentBase or type(currentBase) ~= "table" then return false end
+	if targetBase == currentBase then return true end
+
+	-- Prevent infinite recursion on branches we've already checked
+	visited = visited or {}
+	if visited[currentBase] then return false end
+	visited[currentBase] = true
+
+	-- Check inner variants
+	if not currentBase._variants then return false end
+	for _, variant: any in ipairs(currentBase._variants) do
+		local logi = variant._logical
+		if not logi then continue end
+		
+		if logi.entries then
+			for _, entry: any in ipairs(logi.entries) do
+				if entry.type == "schema" and entry.options and entry.options.Schema then
+					local childBase = this.getBase(entry.options.Schema)
+					if childBase and this.hasCycle(targetBase, childBase, visited) then return true end
+					
+				elseif type(entry.type) == "table" then
+					local childBase = this.getBase(entry.type)
+					if childBase and this.hasCycle(targetBase, childBase, visited) then return true end
+				end
+			end
+		else
+			local entry = logi :: any
+			if entry.type == "schema" and entry.options and entry.options.Schema then
+				local childBase = this.getBase(entry.options.Schema)
+				if childBase and this.hasCycle(targetBase, childBase, visited) then return true end
+				
+			elseif type(entry.type) == "table" then
+				local childBase = this.getBase(entry.type)
+				if childBase and this.hasCycle(targetBase, childBase, visited) then return true end
+			end
+		end
+	end
+
+	return false
+end
+
 function this.getBase(self: Schema|Variant): Schema
 	return (self :: Variant)._base or self :: Schema
 end
@@ -373,6 +426,7 @@ end
 
 function this.schematizeList(logical: SchematizedList, map: Map, variant: ListVariant): SchematizedList
 	local logic = variant._logical
+	logical.schema = logic.schema
 
 	if type(logical) == "table" then
 		logical.options = if type(logical.options) == "table" 
@@ -400,6 +454,7 @@ function this.schematizeDict(logical: SchematizedDict, map: Map, variant: DictVa
 
 		local data = {
 			options = mergeLatest(r.options, e.options :: any),
+			schema = e.schema,
 			key = e.key,
 			type = v
 		} :: DictEntry
@@ -515,8 +570,9 @@ function this.sanitizeList(logi: SchematizedList, data: ListData, template: bool
 
 	local o = plan.options :: any
 	if template and lists and #data < 1 then
-		table.insert(data, action and BUDDY_TABLE or (o.Default or e
-			.getType(logi.type :: string):Default()))
+		table.insert(data, if action then
+			(action :: any)(logi.type, {}, template, lists) else
+			o.Default or e.getType(logi.type :: string):Default())
 	end
 
 	local sanit = table.create(#data)

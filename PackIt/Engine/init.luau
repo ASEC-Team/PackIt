@@ -39,6 +39,7 @@ export type _Versioning = t._Versioning
 export type _SerOptions = t._SerOptions
 export type SerOptions = t.SerOptions
 export type Versioning = t.Versioning
+export type SchemaTypes = t.SchemaTypes
 
 export type Header = {
 	Compress: number,

@@ -30,12 +30,16 @@ export type UnifiedEntryOptions = t.UnifiedEntryOptions & {
 export type SchematizedDict = {{
 	type: SchematizedDict|SchematizedList|EntryType,
 	options: UnifiedEntryOptions?,
+	schema: any?,
 	size: Sizes?,
 	key: string
 }}
 
+export type SchemaTypes = "Dict"|"List"|"Tuple"
+
 export type SchematizedList = {
 	type: SchematizedList|SchematizedDict|EntryType,
+	schema: any?,
 	options: UnifiedEntryOptions?
 }
 

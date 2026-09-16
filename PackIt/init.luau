@@ -47,6 +47,23 @@ function this.tuple(tag: string?, ...: string): Schema.TupleVariant
 	return aliases(Dict.new(true), tag, ...) :: Schema.TupleVariant
 end
 
+function this.fromLogic(type: Schema.SchemaTypes, logic: Schema.Schematized, tag: string?, ...: string): Schema.Variant
+	if type == "List" then
+		return aliases(List.fromLogic(logic :: Schema.SchematizedList), tag, ...)
+	end
+	
+	return aliases(Dict.fromLogic(logic :: Schema.SchematizedDict, type == "Tuple"), tag, ...)
+end
+
+function this.set(schema: Schema.Variant, tag: string, ...: any)
+	if not tag then error("Tag is required to store a schema.") end
+	if not Schema.getBase(schema)._type then
+		error("Provided parameter schema is not a valid schema type.")
+	end
+	
+	return aliases(schema, tag, ...)
+end
+
 function this.get(tag: string): Schema.Variant
 	local s = schemas[tag]
 	assert(s, `Schema does not exists for tag {tag}`)
