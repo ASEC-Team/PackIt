@@ -481,10 +481,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#fromlogic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .fromLogic()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#get" class="md-nav__link">
     <span class="md-ellipsis">
       
         .get()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .set()
       
     </span>
   </a>
@@ -575,6 +597,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#subschema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :SubSchema()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#logic" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -590,6 +623,17 @@
     <span class="md-ellipsis">
       
         :Bytes()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Type()
       
     </span>
   </a>
@@ -955,6 +999,25 @@ This creates extra overhead per-argument but can be usefull in some cases, does 
 </ul>
 <p><strong>Returns:</strong> A <code>Schema</code> object configured for heterogeneous list structures.</p>
 <hr />
+<h3 id="fromlogic"><code>.fromLogic()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">fromLogic</span><span class="p">(</span><span class="nv">schemaType</span><span class="p">:</span><span class="w"> </span><span class="nc">SchemaTypes</span><span class="p">,</span><span class="w"> </span><span class="nv">logic</span><span class="p">:</span><span class="w"> </span><span class="nc">SchematizedData</span><span class="p">,</span><span class="w"> </span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+</code></pre></div>
+Instantiates a new schema using raw logic data retrieved via <a href="#logic"><code>:Logic()</code></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ensure Type Correctness</p>
+<p>To instantiate a schema correctly, ensure that the provided logic matches its original schema type, accessible using <a href="#type"><code>:Type()</code></a>.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">SchemaTypes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;Dict&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;List&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;Tuple&quot;</span>
+</code></pre></div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>schemaType</code> <em>(<a href="#schematypes">SchemaTypes</a>)</em>: The target schema structure type matching the logic layout.</li>
+<li><code>logic</code> <em>(<a href="#schematizeddata">SchematizedData</a>)</em>: The schema logic representation to apply to the new instance.</li>
+<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>Packit.get(tag)</code>.</li>
+<li><code>...</code> <em>(string, optional)</em>: A list of optional alias names that can also be used to query this schema.</li>
+</ul>
+<p><strong>Returns:</strong> <code>Schema</code>: A newly initialized <code>Schema</code> object configured with the provided logic layout.</p>
+<hr />
 <h3 id="get"><code>.get()</code></h3>
 <p><div class="highlight"><pre><span></span><code><span class="nv">Packit</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span><span class="err">?</span>
 </code></pre></div>
@@ -964,6 +1027,18 @@ Retrieves a previously registered schema from the global registry using its defi
 <li><code>tag</code> <em>(string)</em>: The identifier or alias assigned during the schema's creation.</li>
 </ul>
 <p><strong>Returns:</strong> The matching <code>Schema</code> object if found; otherwise throws an error.</p>
+<hr />
+<h3 id="set"><code>.set()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nv">schema</span><span class="p">:</span><span class="w"> </span><span class="nc">Schema</span><span class="p">,</span><span class="w"> </span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+</code></pre></div>
+Registers a schema instance to the global schema registry using a primary tag identifier and optional alias names. Useful for referencing dynamically generated schemas—such as those created via <a href="#subschema"><code>:SubSchema()</code></a>—across different scripts.</p>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>schema</code> <em>(<a href="#schema">Schema</a>)</em>: The schema instance to register within the global store.</li>
+<li><code>tag</code> <em>(string)</em>: A unique primary identifier tag for the schema, retrievable globally via <code>PackIt.get(tag)</code>.</li>
+<li><code>...</code> <em>(string, optional)</em>: Additional alias strings that can also be used to look up this registered schema.</li>
+</ul>
+<p><strong>Returns:</strong> The registered <code>Schema</code> object.</p>
 <hr />
 <h2 id="schema-variant">Schema &amp; Variant</h2>
 <p>The following methods are valid for both Dictionary and List Schemas, as well as their respective Variants.</p>
@@ -1108,6 +1183,33 @@ Retrieves a previously registered schema from the global registry using its defi
 </ul>
 <p><strong>Returns</strong> <code>DictData | ListData</code>: A completely fresh, sanitized runtime data table prepared for application state mutation or sandbox initialization.</p>
 <hr />
+<h3 id="subschema"><code>:SubSchema()</code></h3>
+<p><strong>Dictionary Schema Syntax:</strong>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">SubSchema</span><span class="p">(</span><span class="nv">key</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Versioning</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+</code></pre></div></p>
+<p><strong>Tuple Schema Syntax:</strong>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">SubSchema</span><span class="p">(</span><span class="nv">idx</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Versioning</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+</code></pre></div></p>
+<p><strong>List Schema Syntax:</strong>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">SubSchema</span><span class="p">(</span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Versioning</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+</code></pre></div></p>
+<p>Returns a fresh new schema without variants, configured as an image of the sub-schema generated using <a href="#logic"><code>:Logic()</code></a> at the given <a href="#versioning">versioning</a> of the selected key, index, or content type of the list. Allows chainable calls to deep dive into schemas.</p>
+<p>If the selected entry or type is a value-type instead of a schema, it returns a list schema of the corresponding value-type. </p>
+<div class="admonition tip">
+<p class="admonition-title">Schema Building</p>
+<p>Use <a href="#build"><code>:Build()</code></a> on the returned schema once you have edited it. While calls to other methods may automatically trigger a build, rebuilding after changes ensures correctness.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Inherited Changes</p>
+<p>Each schema is built over the inherited logic of the parent schema generated at the specified versioning. Subsequent changes to the parent schema or its variants will affect the output, making this best suited for runtime use.</p>
+</div>
+<p><strong>Parameters:</strong></p>
+<ul>
+<li><code>key</code> / <code>idx</code> <em>(string | number)</em>: Selects which sub-schema or value-type to target. Omitted for list schemas to target the element content type.</li>
+<li><code>options</code> <em>(<a href="#versioning">Versioning</a>, optional)</em>: Configuration settings pointing to the specific schema variant target to inherit logic from.</li>
+</ul>
+<p><strong>Returns:</strong> <code>Schema</code>: A completely fresh Dictionary, List, or Tuple schema inheriting logic from the targeted parent entry.</p>
+<hr />
 <h3 id="logic"><code>:Logic()</code></h3>
 <p><strong>Dictionary Schema Syntax:</strong>
 <div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Logic</span><span class="p">(</span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Versioning</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">SchematizedDict</span>
@@ -1157,6 +1259,13 @@ Retrieves a previously registered schema from the global registry using its defi
 </ul>
 <p><strong>Returns</strong> <code>number</code>: The exact total number of bytes the payload will consume upon serialization.</p>
 <hr />
+<h3 id="type"><code>:Type()</code></h3>
+<p><strong>Syntax:</strong>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Type</span><span class="p">():</span><span class="w"> </span><span class="s2">&quot;Dict&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;List&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;Tuple&quot;</span>
+</code></pre></div></p>
+<p>Returns the type of the schema on which is invoked.</p>
+<p><strong>Returns</strong> <code>string</code>: The type of the schema: <code>"Dict"</code> | <code>"List"</code> | <code>"Tuple"</code></p>
+<hr />
 <h3 id="data-type"><code>:Data-Type()</code></h3>
 <p>The building blocks used to define schema configurations. Every type method acts as a builder utility, extending the active variant's layout layout definitions.</p>
 <div class="admonition danger">
@@ -1185,7 +1294,8 @@ Retrieves a previously registered schema from the global registry using its defi
 <tr>
 <th style="text-align: left;">Method</th>
 <th style="text-align: left;"><code>Dict</code> Syntax</th>
-<th style="text-align: left;"><code>List</code> &amp; <code>Tuple</code> Syntax</th>
+<th style="text-align: left;"><code>List</code> Syntax</th>
+<th style="text-align: left;"><code>Tuple</code> Syntax</th>
 <th style="text-align: left;">Description</th>
 </tr>
 </thead>
@@ -1194,24 +1304,28 @@ Retrieves a previously registered schema from the global registry using its defi
 <td style="text-align: left;"><strong><code>schema</code></strong></td>
 <td style="text-align: left;"><code>:schema(key, schema, options?)</code></td>
 <td style="text-align: left;"><code>:schema(schema, options?)</code></td>
+<td style="text-align: left;"><code>:schema(schema, options?)</code></td>
 <td style="text-align: left;">Embeds an external <code>Schema</code> or <code>Variant</code> definition directly into the current layout. <strong><a href="#serialization">Serialization</a> options are not inherited from the current schema.</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>dict</code></strong></td>
 <td style="text-align: left;"><code>:dict(key, callback)</code></td>
 <td style="text-align: left;"><code>:dict(callback)</code></td>
+<td style="text-align: left;"><code>:dict(callback, tupleOptions?)</code></td>
 <td style="text-align: left;">Creates an inline sub-dictionary, passing a temporary <code>DictVariant</code> to the callback configuration function.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>list</code></strong></td>
 <td style="text-align: left;"><code>:list(key, callback)</code></td>
 <td style="text-align: left;"><code>:list(callback)</code></td>
+<td style="text-align: left;"><code>:list(callback, tupleOptions?)</code></td>
 <td style="text-align: left;">Creates an inline sub-list array, passing a temporary <code>ListVariant</code> to the callback configuration function.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>tuple</code></strong></td>
 <td style="text-align: left;"><code>:tuple(key, callback)</code></td>
 <td style="text-align: left;"><code>:tuple(callback)</code></td>
+<td style="text-align: left;"><code>:tuple(callback, tupleOptions?)</code></td>
 <td style="text-align: left;">Creates an inline heterogeneous list, passing a temporary <code>TupleVariant</code> to the callback configuration function.</td>
 </tr>
 </tbody>
