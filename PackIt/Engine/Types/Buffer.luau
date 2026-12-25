@@ -47,4 +47,38 @@ function this.readi24(buf: buffer, offset: number): number
 	return uvalue
 end
 
+-- 16-bit floats: 1 sign bit, 5 of exponent, 10 of mantissa. Up to 65504, about 3 digits
+local POWERS = table.create(30)
+for e = 1, 30 do POWERS[e] = 2 ^(e -25) end
+
+function this.writef16(buf: buffer, offset: number, value: number)
+	local abs, bits = math.abs(value), 0
+	if value ~= value then
+		bits = 0x7E00
+	elseif abs >= 65520 then -- Rounds past the biggest one
+		bits = 0x7C00
+	elseif abs < 2 ^-14 then
+		bits = math.round(abs *2 ^24)
+	else
+		local mantissa, exponent = math.frexp(abs) -- mantissa from .5 to 1
+		bits = (exponent +14) *1024 +math.round(mantissa *2048) -1024 -- Rounding up to 2048 is the next exponent
+	end
+	
+	buffer.writeu16(buf, offset, if value < 0 then bits +0x8000 else bits)
+end
+
+function this.readf16(buf: buffer, offset: number): number
+	local bits = buffer.readu16(buf, offset)
+	local sign = 1
+	if bits >= 0x8000 then
+		bits -= 0x8000
+		sign = -1
+	end
+	
+	local exponent, mantissa = bits // 1024, bits %1024
+	if exponent == 0 then return sign *mantissa *2 ^-24 end
+	if exponent == 31 then return if mantissa == 0 then sign *math.huge else 0 /0 end
+	return sign *(1024 +mantissa) *POWERS[exponent]
+end
+
 return this

@@ -10,6 +10,7 @@ local this, methods = {}, {}
 
 local function setList(self: u.ListVariant, value: u.Variant|e.EntryType, options: u.UnifiedEntryOptions?)
 	assert(not self._logical.type, `List type already set`)
+	if type(value) == "string" then options = e.entryOptions(value, options) end
 	
 	local schema
 	if type(value) == "table" then
@@ -56,64 +57,80 @@ for _, v in pairs(e.types) do
 	end
 end
 
-function methods:tuple(func: (dict: u.TupleVariant) -> ())
+function methods.tuple(self: u.ListVariant, func: (dict: u.TupleVariant) -> (), opts: {[string]: any}?)
 	local dict = require("./Dict") :: any
 	local s = dict.new(true)
 	
 	func(s)
-	setList(self, s)
+	setList(self, s, opts)
 end
 
 -- Creates a dictionary subs-schema at the given key
-function methods:dict(func: (dict: u.DictVariant) -> ())
+function methods.dict(self: u.ListVariant, func: (dict: u.DictVariant) -> (), opts: {[string]: any}?)
 	local dict = require("./Dict") :: any -- Cyclic require
 	local s = dict.new()
 
 	func(s)
-	setList(self, s)
+	setList(self, s, opts)
 end
 
 -- Creates a list subs-schema at the given key
-function methods:list(func: (list: u.ListVariant) -> ())
+function methods.list(self: u.ListVariant, func: (list: u.ListVariant) -> (), opts: {[string]: any}?)
 	local s = this.new()
 
 	func(s)
-	setList(self, s)
+	setList(self, s, opts)
 end
 
 -- Adds an existing schema to the current one
-function methods:schema(schema: u.Variant|u.Schema, options: u.SerOptions?)
-	if self == schema then error("Schema cannot be a cyclic reference") end
-	
-	setList(self, "schema", {
+function methods.schema(self: u.ListVariant, schema: u.Variant|u.Schema, options: u.SerOptions?)
+	if (self :: any) == schema then error("Schema cannot be a cyclic reference") end
+	local opts = {
 		SerOptions = options,
 		Schema = schema
+	} :: u.UnifiedEntryOptions
 
-	} :: u.UnifiedEntryOptions)
+	-- Bloat, allows custom options to pass.
+	if options then
+		for k, v in pairs(options) do
+			if k == "Schema" or k == "SerOptions" then continue end
+			opts[k] = v
+		end
+	end
+	
+	setList(self, "schema", opts)
 end
 
 -- Parses the data to the schema or variant
 -- - No matter if serialized or not
 -- - No matter input versionings
-function methods:Load(data: buffer|string|u.ListData, options: u.SerOptions?)
+function methods.Load(self: u.ListVariant, data: buffer|string|u.ListData, options: u.SerOptions?)
 	local ser = u.serialization(self, options)
 	local old = ser.Variant
 	local logi
 
+	local mode = options and (options :: any)._mode or "Copy" -- Set by the engine only
+	local readOnly = options and options.ReadOnly
+	local ctx = if readOnly then { Lenient = true, Partial = false } else options and (options :: any)._ctx
 	if type(data) == "buffer" then
-		local head = e.getHeader(data)
-		old = head.Variant
-		
+		local header = u.header(self, data)
+		old, mode = header.Variant, u.readMode(header)
 		logi = builLogicalSchema(self, old)
-		data = e.deserialize(logi, data) :: u.ListData
+		data = e.deserialize(logi, data, old ~= ser.Variant or not ser.SkipSanitize, ctx) :: u.ListData
 	end
 
 	logi = builLogicalSchema(self, ser.Variant)
 	local diff = old ~= ser.Variant
 
 	if diff or not ser.SkipSanitize then
-		return u.sanitizeList(logi :: u.SchematizedList, data :: u.ListData, diff)
+		if diff then
+			options = if options then table.clone(options) else {};
+			(options :: any).Template = diff
+		end
+		
+		data = u.sanitize(logi, data, options :: any, mode)
 	end
+	if readOnly then return u.readOnly(data, ctx.Partial) end
 	
 	return data :: u.ListData
 end
@@ -121,71 +138,97 @@ end
 -- Serializes the data to the versionings:
 -- - Schema variant (highest by default)
 -- - Engine (highest by default)
-function methods:Serialize(data: u.ListData, options: u.SerOptions?): buffer
+function methods.Serialize(self: u.ListVariant, data: u.ListData, options: u.SerOptions?): buffer
+	u.writable(data)
 	local ser = u.serialization(self, options)
 
 	local logi = builLogicalSchema(self, ser.Variant)
 	data = ser.SkipSanitize and data
-		or u.sanitizeList(logi, data)
+		or u.sanitize(logi, data, options :: any, "Lazy")
 
 	return e.serialize(logi, data, ser)
 end
 
--- Deserializes the data
-function methods:Deserialize(data: buffer, skipSanitize: boolean?): (u.ListData, number)
-	local var = e.getHeader(data).Variant
+-- Deserializes the data, without migrating it
+-- - options: true is the same as { SkipSanitize = true }
+function methods.Deserialize(self: u.ListVariant, data: buffer, options: (u.SerOptions|boolean)?): (u.ListData, number)
+	local header = u.header(self, data)
+	local var = header.Variant
 	local logi = builLogicalSchema(self, var)
 	
-	local des = e.deserialize(logi, data) :: u.ListData
-	return skipSanitize and des or
-		u.sanitizeList(logi :: u.SchematizedList, des :: u.ListData), var
+	if type(options) == "boolean" then options = { SkipSanitize = options } end
+	local skip = options and (options :: any).SkipSanitize
+	local readOnly = options and (options :: any).ReadOnly
+	local ctx = if readOnly then { Lenient = true, Partial = false } else nil
+
+	local des = e.deserialize(logi, data, not skip, ctx) :: u.ListData
+	if not skip then des = u.sanitize(logi, des, options :: any, u.readMode(header)) end
+	return if readOnly then u.readOnly(des, (ctx :: any).Partial) else des, var
+end
+
+-- Writes the data into b at offset (0 by default) without the header, for buffers you put together yourself.
+-- - Read it with the same schema, Variant and Mode: nothing in the bytes tells them. Never save it, use Serialize
+-- - b nil: a new buffer, just big enough
+-- - Returns the offset after the data and the buffer, a bigger copy when b had no room
+function methods.Write(self: u.ListVariant, b: buffer?, offset: number?, data: u.ListData, options: u.SerOptions?): (number, buffer)
+	return u.write(u.built(self, options) or builLogicalSchema(self, options and options.Variant or #u.getBase(self)._variants), b, offset, data, options)
+end
+
+-- Reads what Write wrote, and returns the offset after it. stop: where the data must end at most (end of b by default)
+function methods.Read(self: u.ListVariant, b: buffer, offset: number?, options: u.SerOptions?, stop: number?): (u.ListData, number)
+	return u.read(u.built(self, options) or builLogicalSchema(self, options and options.Variant or #u.getBase(self)._variants), b, offset, options, stop)
+end
+
+-- Whether this schema can read the payload (its Engine and Variant): Load still refuses fields it doesn't know
+function methods.CanRead(self: u.ListVariant, data: buffer): (boolean, string?)
+	return u.readable(self, data)
 end
 
 -- Returns the logical schema for the variant
-function methods:Logic(options: u.Versioning): u.SchematizedList
+function methods.Logic(self: u.ListVariant, options: u.Versioning): u.SchematizedList
 	local options = u.versioning(self, options)
 	return builLogicalSchema(self, options.Variant)
 end
 
 -- Returns the number of bytes it takes to serialize the data
-function methods:Bytes(data: u.ListData, options: u.SerOptions?): number
+function methods.Bytes(self: u.ListVariant, data: u.ListData, options: u.SerOptions?): number
+	u.writable(data)
 	local ser = u.serialization(self, options)
 
 	local logi = builLogicalSchema(self, ser.Variant)
 	data = ser.SkipSanitize and data
-		or u.sanitizeList(logi, data)
+		or u.sanitize(logi, data, options :: any, "Lazy")
 
 	return e.bytes(logi, data, ser)
 end
 
 -- Returns a data template of the variant
-function methods:Template(options: u.Versioning, lists: boolean?): u.ListData
-	local options = u.versioning(self, options)
-	local logi = builLogicalSchema(self, options.Variant)
-	
-	return u.sanitizeList(logi, if lists then
-		{} else BUDDY_TABLE :: any, true, lists)
+-- - lists: one placeholder in every list, the same as options.Lists
+function methods.Template(self: u.ListVariant, options: (u.Versioning & u.SanitizeOptions)?, lists: boolean?): u.ListData
+	local options = u.templating(self, options, lists)
+	return u.sanitize(builLogicalSchema(self, (options :: any).Variant), BUDDY_TABLE, options, "Copy")
 end
 
 -- Pre-generates the schema for each variant
-function methods:Build(): u.ListVariant
+function methods.Build(self: u.ListVariant): u.ListVariant
 	local base = u.getBase(self)
 	table.clear(base._cache)
 
 	for i=1, #base._variants, 1 do
 		builLogicalSchema(self, i)
 	end
-	
+	u.warm(self)
 	return self
 end
 
-function methods:Type()
+function methods.Type(self: u.ListVariant)
 	return u.getBase(self)._type
 end
 
-function methods:SubSchema(options: u.Versioning?): u.DictVariant|u.TupleVariant|u.ListVariant
+function methods.SubSchema(self: u.ListVariant, options: u.Versioning?): u.DictVariant|u.TupleVariant|u.ListVariant
 	local logic = self:Logic(options)
 
+	if logic.type == "schema" then return (logic.options :: any).Schema end
 	if not logic.schema then
 		return this.fromLogic(logic :: u.SchematizedList)
 	end
@@ -201,7 +244,7 @@ end
 -- Makes another version of the schema
 -- - Allows to migrate from older versions
 -- - Version is sequential by default
-function methods:Variant(version: number?): u.ListVariant
+function methods.Variant(self: u.ListVariant, version: number?): u.ListVariant
 	return u.variant(self :: u.ListVariant, this, version) :: u.ListVariant
 end
 
@@ -215,7 +258,7 @@ function this.new(): u.ListVariant
 
 	}, metatable)
 
-	return u.variant(s :: u.ListSchema, this, 1) :: u.ListVariant
+	return u.variant(s :: any, this, 1) :: u.ListVariant
 end
 
 function this.variant(base: u.ListSchema): u.ListVariant
@@ -223,12 +266,12 @@ function this.variant(base: u.ListSchema): u.ListVariant
 		_logical = {} :: any,
 		_base = base
 
-	}, metatable)
+	}, metatable) :: any
 end
 
 function this.fromLogic(logic: u.SchematizedList): u.ListVariant
 	local s = this.new() :: u.ListVariant
-	local value = logic.type
+	local value: any = logic.type
 
 	if logic.schema then
 		local t = logic.schema._type

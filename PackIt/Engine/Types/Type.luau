@@ -1,13 +1,10 @@
 --!strict
 --!native
 
-local f = table.freeze :: (table: Entry) -> Entry
 local e = require("../Enums")
 local s = e.Sanitizers
 
 local this, methods = {}, {}
-local parserCache = setmetatable({}, { __mode = "k" })
-local sanitizeOptionCache = setmetatable({}, { __mode = "k" })
 
 export type Sanitizers = {((value: any, type: string) -> any?)|Sanitizers}
 export type EntryType = string -- Supposed to be "type1"|"type2"|...
@@ -19,15 +16,19 @@ export type ByteSize = e.ByteSize
 export type NoneSize = e.NoneSize
 
 -- Had to repeat stuff cuz it messes up the front-end api typecheck
-export type LenghtOptions = {
+export type LengthOptions = {
 	Sanitizers: Sanitizers?,
+	Removed: boolean?, -- Kept in the layout, hidden from the data
 	Default: any?,
 
-	Lenght: number
+	Length: number?,
+	Lenght: number? -- Old spelling of Length, still read
 }
+export type LenghtOptions = LengthOptions
 
 export type EntryOptions = {
 	Sanitizers: Sanitizers?,
+	Removed: boolean?, -- Kept in the layout, hidden from the data
 	Round: number?,
 	Default: any?,
 	Size: Sizes?
@@ -35,6 +36,7 @@ export type EntryOptions = {
 
 export type EnumOptions = {
 	Sanitizers: Sanitizers?,
+	Removed: boolean?, -- Kept in the layout, hidden from the data
 	Default: any?,
 	Size: Sizes?,
 
@@ -43,14 +45,16 @@ export type EnumOptions = {
 
 export type UnifiedEntryOptions = {
 	Values: Enum|{string|EnumItem}?,
+	Length: number?,
 	Lenght: number?,
 	Index: number?
 
 } & EntryOptions
 
-export type Lenght = (value: any, options: ParserOptions?) -> number
-export type Write = (buffer: buffer, offset: number, value: any, options: ParserOptions?) -> any|number?
-export type Read = (buffer: buffer, offset: number, options: any|ParserOptions?) -> (any, number?)
+-- Options are a ParserOptions; typed any so each parser can narrow them (or take none)
+export type Lenght = (value: any, options: any) -> number
+export type Write = (buffer: buffer, offset: number, value: any, options: any) -> number?
+export type Read = (buffer: buffer, offset: number, options: any) -> (any, number?)
 export type ParserOptions = {
 	options: UnifiedEntryOptions?,
 	size: number?,
@@ -59,8 +63,9 @@ export type ParserOptions = {
 }
 
 export type Parser = {
-	type: ((value: any?, options: EntryOptions?) -> string)?,
-	raw: ((value: any, options: ParserOptions?) -> string)?,
+	type: ((value: any, options: any) -> any)?, -- auto: the Entry a value is written as
+	prepare: ((value: any, options: any) -> (any, number, any, any, number))?, -- auto: everything a write needs
+	raw: ((value: any, options: any) -> any)?,
 	lenght: Lenght?,
 	size: number?,
 	write: Write,
@@ -68,13 +73,24 @@ export type Parser = {
 }
 
 type Parsers = {[number]: Parser}
-type Proto = {
-	_san: {(any, string, opts: EntryOptions?) -> any?}?,
+export type Entry = {
+	_san: {e.Sanitizer}?,
 	_variants: {[string]: Entry},
 	name: EntryType,
 	_this: Parsers,
 	_def: number,
-	_val: any?
+	_val: any?,
+
+	Variant: (self: Entry, tag: string, defParser: number, parsers: Parsers) -> (),
+	Parser: (self: Entry, options: ParserOptions?) -> Parser,
+	Write: (self: Entry, b: buffer, offset: number, value: any, options: ParserOptions?) -> number,
+	Read: (self: Entry, b: buffer, offset: number, options: ParserOptions?) -> (any, number),
+	Bytes: (self: Entry, value: any?, options: ParserOptions?) -> number,
+	Sanitizer: (self: Entry, options: EntryOptions) -> (val: any) -> any,
+	Sanitize: (self: Entry, val: any, options: EntryOptions) -> any,
+	Default: (self: Entry) -> any,
+	Type: (self: Entry, val: any?, options: EntryOptions?) -> string,
+	RawValue: (self: Entry, val: any, options: ParserOptions) -> any
 }
 
 local function getSizes(self: Entry)
@@ -105,35 +121,19 @@ local function getVariant(self: Entry, tag: string?): Entry
 end
 
 local function useOptions(self: Entry, options: ParserOptions?): Parser
-	local size = options and options.size
-	local tag = options and options.tag
-	if not options then
-		return getParser(getVariant(self, tag), size)
-	end
-
-	local cache = parserCache[self]
-	if not cache then
-		cache = setmetatable({}, { __mode = "k" })
-		parserCache[self] = cache
-	end
-
-	local parser = cache[options]
-	if parser then return parser end
-
-	parser = getParser(getVariant(self, tag), size)
-	cache[options] = parser
-	return parser
+	if not options then return getParser(self) end
+	return getParser(getVariant(self, options.tag), options.size)
 end
 
-function methods:Variant(tag: string, defParser: number, parsers: Parsers)
+function methods.Variant(self: Entry, tag: string, defParser: number, parsers: Parsers)
 	self._variants[tag] = this.new(self.name, defParser, parsers)
 end
 
-function methods:Parser(options: ParserOptions?): Parser
+function methods.Parser(self: Entry, options: ParserOptions?): Parser
 	return useOptions(self, options)
 end
 
-function methods:Write(b: buffer, offset: number, value: any, options: ParserOptions?): number
+function methods.Write(self: Entry, b: buffer, offset: number, value: any, options: ParserOptions?): number
 	local parser = useOptions(self, options)
 	local off = parser.write(b, offset, value, options)
 	return off or offset + (parser.lenght
@@ -141,58 +141,52 @@ function methods:Write(b: buffer, offset: number, value: any, options: ParserOpt
 		or parser.size or 0) --(self :: Entry):Bytes(value, options) :: number
 end
 
-function methods:Read(b: buffer, offset: number, options: ParserOptions?): (any, number)
+function methods.Read(self: Entry, b: buffer, offset: number, options: ParserOptions?): (any, number)
 	local parser = useOptions(self, options)
 	local res, off = parser.read(b, offset, options)
 	return res, off or offset +(parser.size or 0)
 end
 
-function methods:Bytes(value: any?, options: ParserOptions?): number
+function methods.Bytes(self: Entry, value: any?, options: ParserOptions?): number
 	local parser = useOptions(self, options)
 	return parser.lenght and parser.lenght(value, options)
 		or parser.size or 0
 end
 
+-- Resolves the options once: compiled checks keep the result, :Sanitize resolves them on every call
+function methods.Sanitizer(self: Entry, options: EntryOptions): (val: any) -> any
+	local found = self._san
+	if not found then return function(val) return val end end
+	local sanitizers: {e.Sanitizer} = found
+
+	local opt = table.clone(options :: any)
+	opt.Size = opt.Size or e.Sizes[self._def :: any]
+	local parser, raws = getParser(self), { options = options :: any }
+	local toRaw, auto = parser.raw, self.name == "auto"
+	local name = self.name
+
+	return function(val)
+		local typeName = if auto then (parser :: any).type(val, opt) else name
+		local raw = if toRaw then toRaw(val, raws) else val
+		for _, sanit in sanitizers do
+			local v = sanit(raw, typeName, opt)
+			val = if v == nil then val else v
+		end
+		return val
+	end
+end
+
 function methods.Sanitize(self: Entry, val: any, options: EntryOptions): any
 	if not self._san then return val end
-
-	local optionsCache = sanitizeOptionCache[self]
-	if not optionsCache then
-		optionsCache = setmetatable({}, { __mode = "k" })
-		sanitizeOptionCache[self] = optionsCache
-	end
-
-	local cached = optionsCache[options]
-	local opt
-	if cached then
-		opt = cached
-	else
-		opt = table.clone(options :: any)
-		opt.Size = opt.Size or e.Sizes[self._def :: any]
-		optionsCache[options] = opt
-	end
-
-	local parser = getParser(self)
-	local typeName = self.name
-	if typeName == "auto" then
-		typeName = (parser :: any).type(val, opt)
-	end
-
-	local raw = parser.raw and parser.raw(val, {
-		options = options :: any
-	}) or val
-	
-	for _, sanit in self._san do
-		val = sanit(raw, typeName, opt) or val
-	end
-	return val
+	return self:Sanitizer(options)(val)
 end
 
-function methods:Default(): any
-	return self._val or "?"
+function methods.Default(self: Entry): any
+	if self._val == nil then return "?" end -- false is a value (bool)
+	return self._val
 end
 
-function methods:Type(val: any?, options: EntryOptions?)
+function methods.Type(self: Entry, val: any?, options: EntryOptions?)
 	local t = self
 	if t.name == "auto" then -- ONLY AUTO HAS THIS
 		local parser = useOptions(self)
@@ -202,20 +196,19 @@ function methods:Type(val: any?, options: EntryOptions?)
 	return t.name
 end
 
-function methods:RawValue(val: any, options: ParserOptions)
+function methods.RawValue(self: Entry, val: any, options: ParserOptions)
 	local parser = useOptions(self)
 	return parser.raw and parser.raw(val, options) or val
 end
 
 local metatable = { __index = methods }
-export type Entry = typeof(setmetatable({} :: Proto, metatable))
 
-function this.new(name: string, defParser: number, parsers: Parsers, defaultValue: any?, sanitizers: {(any, string, EntryOptions?) -> any?}?): Entry
+function this.new(name: string, defParser: number, parsers: Parsers, defaultValue: any?, sanitizers: {e.Sanitizer}?): Entry
 	for size, v in parsers do
 		v.size = v.size or size
 	end
 
-	return f(setmetatable({
+	return table.freeze(setmetatable({
 		_val = defaultValue,
 		_san = sanitizers,
 		_def = defParser,
@@ -223,7 +216,7 @@ function this.new(name: string, defParser: number, parsers: Parsers, defaultValu
 		_variants = {},
 		name = name
 
-	} :: Proto, metatable))
+	}, metatable)) :: any
 end
 
 return this

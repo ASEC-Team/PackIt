@@ -13,8 +13,14 @@ local s = e.Sizes
 export type Sanitizers = t.Sanitizers
 export type EntryType = t.EntryType
 export type Entry = t.Entry
+export type ParserOptions = t.ParserOptions
+export type Parser = t.Parser
+export type Lenght = t.Lenght
+export type Write = t.Write
+export type Read = t.Read
 	
-export type LenghtOptions = t.LenghtOptions
+export type LengthOptions = t.LengthOptions
+export type LenghtOptions = t.LengthOptions -- Old spelling
 export type EntryOptions = t.EntryOptions
 export type EnumOptions = t.EnumOptions
 export type FloatSizes = t.FloatSizes
@@ -45,12 +51,14 @@ export type SchematizedList = {
 
 export type Mode = e.Mode
 export type Compression = {
-	Type: Enum.CompressionAlgorithm,
+	Type: Enum.CompressionAlgorithm?, -- Zstd by default
 	Threshold: number?,
 	Level: number?
 }
 	
 export type Serialization = {
+	StrictPayload: boolean?,
+	ReadOnly: boolean?,
 	SkipSanitize: boolean?,
 	Compress: Compression?,
 	Mode: Mode?
@@ -58,6 +66,8 @@ export type Serialization = {
 
 export type _SerOptions = _Versioning & Serialization
 export type SerOptions = { -- Type checker skill issues
+	StrictPayload: boolean?,
+	ReadOnly: boolean?,
 	SkipSanitize: boolean?,
 	Compress: Compression?,
 	Variant: number?,
@@ -155,7 +165,7 @@ this.enum = t.new("enum", s.BYTE, {
 -- Numeric
 this.id = t.new("id", s.QWORD, {
 	[s.QWORD] = { write = buffer.writef64, read = buffer.readf64 }
-}, 0, { z.IS_NUMBER, z.IS_POSITIVE, z.HAS_FLOAT_SIZE })
+}, 0, { z.IS_NUMBER, z.IS_POSITIVE, z.IS_INT, z.HAS_FLOAT_SIZE })
 
 this.int = t.new("int", s.BYTE, w.numbers({
 	[s.TRIBYTE] = { write = b.writei24, read = b.readi24 },
@@ -172,14 +182,21 @@ this.uint = t.new("uint", s.BYTE, w.numbers({
 }), 0, { z.HAS_UINT_SIZE })
 
 this.float = t.new("float", s.DWORD, w.numbers({
+	[s.WORD] = { write = b.writef16, read = b.readf16 },
 	[s.DWORD] = { write = buffer.writef32, read = buffer.readf32 },
 	[s.QWORD] = { write = buffer.writef64, read = buffer.readf64 }
 }), 0, { z.HAS_FLOAT_SIZE })
 
 this.number = t.new("number", s.DWORD, w.numbers({
+	[s.WORD] = { write = b.writef16, read = b.readf16 },
 	[s.DWORD] = { write = buffer.writef32, read = buffer.readf32 },
 	[s.QWORD] = { write = buffer.writef64, read = buffer.readf64 }
 }), 0, { z.HAS_NUMBER_SIZE })
+
+this.angle = t.new("angle", s.BYTE, {
+	[s.BYTE] = w.angle(buffer.writeu8, buffer.readu8, s.BYTE),
+	[s.WORD] = w.angle(buffer.writeu16, buffer.readu16, s.WORD)
+}, 0, { z.IS_NUMBER, z.IS_FINITE })
 
 -- Vec3
 local vec3 = {"X", "Y", "Z"}
@@ -201,11 +218,13 @@ this.uintVec3 = t.new("uintVec3", s.BYTE, {
 }, vec3d, { z.HAS_UINT_VEC_SIZE })
 
 this.floatVec3 = t.new("floatVec3", s.DWORD, {
+	[s.WORD] = w.object(b.writef16, b.readf16, s.WORD, vec3, vec3c),
 	[s.DWORD] = w.object(buffer.writef32, buffer.readf32, s.DWORD, vec3, vec3c),
 	[s.QWORD] = w.object(buffer.writef64, buffer.readf64, s.QWORD, vec3, vec3c)
 }, vec3d, { z.HAS_FLOAT_VEC_SIZE })
 
 this.numberVec3 = t.new("numberVec3", s.DWORD, {
+	[s.WORD] = w.object(b.writef16, b.readf16, s.WORD, vec3, vec3c),
 	[s.DWORD] = w.object(buffer.writef32, buffer.readf32, s.DWORD, vec3, vec3c),
 	[s.QWORD] = w.object(buffer.writef64, buffer.readf64, s.QWORD, vec3, vec3c)
 }, vec3d, { z.HAS_NUMBER_VEC_SIZE })
@@ -230,11 +249,13 @@ this.uintVec2 = t.new("uintVec2", s.BYTE, {
 }, vec2d, { z.HAS_UINT_VEC_SIZE })
 
 this.floatVec2 = t.new("floatVec2", s.DWORD, {
+	[s.WORD] = w.object(b.writef16, b.readf16, s.WORD, vec2, vec2c),
 	[s.DWORD] = w.object(buffer.writef32, buffer.readf32, s.DWORD, vec2, vec2c),
 	[s.QWORD] = w.object(buffer.writef64, buffer.readf64, s.QWORD, vec2, vec2c)
 }, vec2d, { z.HAS_FLOAT_VEC_SIZE })
 
 this.numberVec2 = t.new("numberVec2", s.DWORD, {
+	[s.WORD] = w.object(b.writef16, b.readf16, s.WORD, vec2, vec2c),
 	[s.DWORD] = w.object(buffer.writef32, buffer.readf32, s.DWORD, vec2, vec2c),
 	[s.QWORD] = w.object(buffer.writef64, buffer.readf64, s.QWORD, vec2, vec2c)
 }, vec2d, { z.HAS_NUMBER_VEC_SIZE })
@@ -244,11 +265,15 @@ local cfd = CFrame.new()
 this.cframe = t.new("cframe", s.DWORD, {
 	[s.DWORD] = w.cframe(buffer.writef32, buffer.readf32, s.DWORD),
 	[s.QWORD] = w.cframe(buffer.writef64, buffer.readf64, s.QWORD)
-}, cfd, { z.IS_CFRAME })
+}, cfd, { z.IS_CFRAME, z.IS_FINITE_CFRAME })
 
 this.lcframe = t.new("lcframe", s.DWORD, {
 	[s.DWORD] = w.lossyCFrame(buffer.writef32, buffer.readf32, s.DWORD),
 	[s.QWORD] = w.lossyCFrame(buffer.writef64, buffer.readf64, s.QWORD),
-}, cfd, { z.IS_CFRAME })
+}, cfd, { z.IS_CFRAME, z.IS_FINITE_CFRAME })
+
+this.qcframe = t.new("qcframe", s.DWORD, {
+	[s.DWORD] = w.quatCFrame() -- The size of each number of the position
+}, cfd, { z.IS_CFRAME, z.IS_FINITE_CFRAME })
 
 return this

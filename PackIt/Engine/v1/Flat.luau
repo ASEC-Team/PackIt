@@ -31,20 +31,21 @@ type FieldPlan = {
 	size: number?
 }
 
-local flatPlans = setmetatable({}, { __mode = "k" })
-local listPlans = setmetatable({}, { __mode = "k" })
+local flatPlans: {[any]: {FieldPlan} | false} = setmetatable({}, { __mode = "k" }) :: any
+local listPlans: {[any]: FieldPlan} = setmetatable({}, { __mode = "k" }) :: any
 
-local function parserOptions(options: t.UnifiedEntryOptions?)
-	options = options or BUDDY_TABLE :: t.UnifiedEntryOptions
+local function parserOptions(given: t.UnifiedEntryOptions?)
+	local options: t.UnifiedEntryOptions = given or BUDDY_TABLE :: any
 	local cached = parserCache[options]
 	if cached then return cached end
 
-	local value = options.Values or options.Lenght
+	local value = options.Values or options.Length
 
 	if (options :: any).Schema then
-		local ser = options.SerOptions and
+		local ser: any = options.SerOptions and
 			table.clone(options.SerOptions :: any) or {}
 		ser.Mode = "Flat"
+		ser.Engine = ser.Engine or 1 -- Else a v1 payload would embed newer ones
 
 		value = {
 			schema = (options :: any).Schema,
@@ -64,9 +65,10 @@ end
 
 local function getFlatPlan(logic: t.SchematizedDict): {FieldPlan}?
 	local cached = flatPlans[logic]
-	if cached ~= nil then return cached or nil end
+	if cached == false then return nil end
+	if cached then return cached :: {FieldPlan} end
 
-	local plan = table.create(#logic)
+	local plan: {FieldPlan} = table.create(#logic)
 	for i = 1, #logic do
 		local entry = logic[i]
 		if type(entry.type) ~= "string" then
@@ -186,6 +188,7 @@ end
 
 function ser.list(logic: t.SchematizedList, data: t.ListData, b: buffer, offset: number): number
 	local count = #data
+	if count > 0xFFFF then error(`Engine 1 lists hold up to 65535 items, got {count}: use Engine 2`) end
 
 	offset = listHeader:Write(b, offset, count)
 	if count <= 0 then return offset end
@@ -306,10 +309,10 @@ end
 
 function methods:Serialize(b: buffer?, offset: number?): (buffer, number)
 	local b = b or (self :: Serializer):Alloc()
-	offset = ser.object(self._logic, self
+	local at = ser.object(self._logic, self
 		._data :: t.Data, b, offset or 0)
 
-	return b, offset
+	return b, at
 end
 
 function methods:Deserialize(offset: number?): (t.Data, number)

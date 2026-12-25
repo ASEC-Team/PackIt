@@ -63,19 +63,20 @@ type FieldPlan = {
 }
 
 local nestedPlans = setmetatable({}, { __mode = "k" })
-local listPlans = setmetatable({}, { __mode = "k" })
+local listPlans: {[any]: FieldPlan} = setmetatable({}, { __mode = "k" }) :: any
 
-local function parserOptions(options: t.UnifiedEntryOptions?)
-	options = options or BUDDY_TABLE :: t.UnifiedEntryOptions
+local function parserOptions(given: t.UnifiedEntryOptions?)
+	local options: t.UnifiedEntryOptions = given or BUDDY_TABLE :: any
 	local cached = parserCache[options]
 	if cached then return cached end
 
-	local value = options.Values or options.Lenght
+	local value = options.Values or options.Length
 
 	if (options :: any).Schema then
-		local ser = options.SerOptions and
+		local ser: any = options.SerOptions and
 			table.clone(options.SerOptions :: any) or {}
 		ser.Mode = "Nested"
+		ser.Engine = ser.Engine or 1 -- Else a v1 payload would embed newer ones
 
 		value = {
 			schema = (options :: any).Schema,
@@ -216,6 +217,7 @@ end
 
 function ser.list(logic: t.SchematizedList, data: t.ListData, b: buffer, offset: number): number
 	local count = #data
+	if count > 0xFFFF then error(`Engine 1 lists hold up to 65535 items, got {count}: use Engine 2`) end
 
 	offset = listHeader:Write(b, offset, count)
 	if count <= 0 then return offset end
@@ -312,10 +314,7 @@ function deser.dictSlice(logic: t.SchematizedDict, b: buffer, offset: number, st
 
 	for i = currentIdx, (currentIdx + h.Count - 1) do
 		local entry = logic[i]
-		if not entry then
-			warn(`An entry might have been removed from the schema at index: {i}`)
-			continue
-		end
+		if not entry then e.newer(`field {i} of a dictionary this schema doesn't know`) end
 
 		local field = getNestedPlan(logic, i)
 		if not field then
@@ -348,10 +347,10 @@ end
 
 function methods:Serialize(b: buffer?, offset: number?): (buffer, number)
 	local b = b or (self :: Serializer):Alloc()
-	offset = ser.object(self._logic, self
+	local at = ser.object(self._logic, self
 		._data :: t.Data, b, offset or 0)
 
-	return b, offset
+	return b, at
 end
 
 function methods:Deserialize(offset: number?): (t.Data, number)

@@ -23,7 +23,7 @@ local types, itypes = {
 	"float:32", "float:64",
 	"number:32", "number:64",
 	"int:8", "int:16", "int:24", "int:32",
-	"uint:8", "uint:16", "unt:24", "uint:32",
+	"uint:8", "uint:16", "uint:24", "uint:32",
 	
 	"buffer:8", "buffer:16", "buffer:24", "buffer:32",
 	"varchar:8", "varchar:16", "varchar:24", "varchar:32",
@@ -112,7 +112,8 @@ end
 function parsers.string(v: string): (string, number?)
 	local l = string.len(v)
 	-- Cannot map other sizes of char
-	if l == 1 then return "char", nil end
+	-- A char ends at its first \0
+	if l == 1 and v ~= "\0" then return "char", nil end
 	return "varchar", minLenght(l)
 end
 
@@ -145,12 +146,31 @@ function parsers.CFrame(v: CFrame)
 	return "cframe", size
 end
 
+-- One type for every component: picking the last biggest one turned (1, -2) into uints
+local function vector(suffix: string, ...: number): (string, number)
+	local min, max = math.min(...), math.max(...)
+	local whole = true
+	for _, v in {...} do
+		if v %1 ~= 0 then whole = false break end -- NaN and inf too
+	end
+
+	if whole then
+		local signed = min < 0
+		for _, i in ipairs(if signed then int else uint) do
+			if i.min <= min and i.max >= max then
+				return (if signed then "int" else "uint") ..suffix, i.size
+			end
+		end
+	end
+	return parseValues(suffix, float, ...)
+end
+
 function parsers.Vector2(v: Vector2)
-	return parseValues("Vec2", parsers.number, v.X, v.Y)
+	return vector("Vec2", v.X, v.Y)
 end
 
 function parsers.Vector3(v: Vector3)
-	return parseValues("Vec3", parsers.number, v.X, v.Y, v.Z)
+	return vector("Vec3", v.X, v.Y, v.Z)
 end
 
 local function getType(t)
@@ -164,18 +184,24 @@ local function getValue(t): any?
 	return
 end
 
-local function getId(type: string, size: number?)
-	local id
-	
-	if size then id = itypes[`{type}:{size}`]
-	else id = itypes[type] end
-	
+-- Ids by type, then by size in bits (0 without one): no string to build for every value
+local byType: {[string]: {[number]: number}} = {}
+for i, name in types do
+	local split = string.split(name, ":")
+	local sizes = byType[split[1]] or {}
+	sizes[tonumber(split[2]) or 0] = i
+	byType[split[1]] = sizes
+end
+
+local function getId(type: string, size: number?): number
+	local sizes = byType[type]
+	local id = sizes and sizes[size or 0]
 	if not id then error(`Auto does not map this id: {type}:{size or ""}`) end
 	return id
 end
 
--- Easier enum type
-function this.getId(value: any, options: t.ParserOptions): (t.Entry, number)
+-- The id of the type a value is written as
+function this.classify(value: any): number
 	local t = typeof(value)
 	local parser = parsers[t]
 	
@@ -185,25 +211,36 @@ function this.getId(value: any, options: t.ParserOptions): (t.Entry, number)
 	local type, size = parser(value)
 	if not type then
 		error(`This value of type: {t} cannot be automatically parsed`) end
-	
-	options.size = size and size :: number /8
-	options.value = getValue(type)
-	
-	return getType(type), getId(type, size)
+	return getId(type, size)
+end
+
+-- The type of an id, its size in bytes and its Values / Length
+local infos: {[number]: {any}} = {}
+function this.info(id: number): (t.Entry, number?, any?)
+	local info = infos[id]
+	if not info then
+		local name = types[id] :: string?
+		if not name then error(`Auto doesnt support type id: {id}`) end
+
+		local split = string.split(name, ":")
+		local size = tonumber(split[2])
+		info = { getType(split[1]), size and size /8, split[1] }
+		infos[id] = info
+	end
+	return info[1], info[2], getValue(info[3])
+end
+
+function this.getId(value: any, options: t.ParserOptions): (t.Entry, number)
+	local id = this.classify(value)
+	local entry, size, v = this.info(id)
+	options.size, options.value = size, v
+	return entry, id
 end
 
 function this.fromId(id: number, options: t.ParserOptions): t.Entry
-	local t = types[id] :: string?
-	if not t then error(`Auto doesnt support type id: {id}`) end
-	
-	--local type, size = string.match(t, "^(%D+)(%d*)$")
-	local split = string.split(t, ":")
-	local type, size = split[1], split[2]
-	size = tonumber(size)
-	
-	options.size = size and size /8
-	options.value = getValue(type)
-	return getType(type)
+	local entry, size, v = this.info(id)
+	options.size, options.value = size, v
+	return entry
 end
 
 return this
