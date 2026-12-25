@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://asec-team.github.io/PackIt/Samples/">
       
       
-        <link rel="prev" href="../API/">
+        <link rel="prev" href="../Performance/">
       
       
         <link rel="next" href="../Usages/">
@@ -259,6 +259,44 @@
   
   
   
+  
+    <li class="md-tabs__item">
+      <a href="../Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -384,6 +422,60 @@
     
   
     API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
   
 
     
@@ -538,10 +630,10 @@
 <h2 id="dictionaries-and-lists"><strong>Dictionaries and Lists</strong></h2>
 <p>Let's gradually define a Player's data as an approach on how to use the framework.
 This is not an actual usage of player data</p>
-<p>We'll define a <a href="../API/#dict">dictionray</a> with Username and UserId for our Player.
+<p>We'll define a <a href="../API/#dict">dictionary</a> with Username and UserId for our Player.
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">dict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Player&quot;</span><span class="p">)</span>
 
-<span class="nv">dict</span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Username&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- BYTE Lenght string</span>
+<span class="nv">dict</span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Username&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- BYTE length string</span>
 <span class="w">    </span><span class="p">:</span><span class="nc">id</span><span class="p">(</span><span class="s2">&quot;UserId&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Positive float64</span>
 
 <span class="nv">dict</span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
@@ -551,7 +643,7 @@ This is not an actual usage of player data</p>
 <div class="highlight"><pre><span></span><code><span class="nv">dict</span><span class="p">:</span><span class="nc">list</span><span class="p">(</span><span class="s2">&quot;Items&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span><span class="w"> </span><span class="c1">-- {Positive float64}</span>
 <span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="nc">id</span><span class="p">({</span>
 <span class="w">        </span><span class="nv">Sanitizers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">-- Positive check is builtin in the type, custom example:</span>
-<span class="w">            </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="nf">assert</span><span class="p">(</span><span class="nv">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Invalid Id&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">            </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="nf">assert</span><span class="p">(</span><span class="nv">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Invalid Id&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="c1">-- Nothing returned: the value is kept</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">})</span>
 
@@ -576,16 +668,16 @@ This is not an actual usage of player data</p>
 <span class="nv">variant</span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>To create a list of players, you can pass the existing <a href="../API/#structural-nested-types">schema</a> directly to a list container. Keep in mind that reusing an external schema adds a small amount of overhead compared to an inline schema definition. This example doesnt really need nested mode as there is no nested dictionary in another dictionary yet.</p>
+<p>To create a list of players, you can pass the existing <a href="../API/#structural-nested-types">schema</a> directly to a list container. Keep in mind that reusing an external schema adds a small amount of overhead compared to an inline schema definition.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nv">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Nested&quot;</span><span class="w"> </span><span class="c1">-- &quot;Flat&quot; by default</span>
+<span class="w">    </span><span class="c1">-- Mode is always the one of the schema that contains it</span>
 <span class="w">    </span><span class="c1">-- Do not use Compress in sub-schemas</span>
 <span class="w">    </span><span class="c1">-- Variant = 1 (Highest by default)</span>
-<span class="w">    </span><span class="c1">-- Engine = 1 (Highest by default)</span>
+<span class="w">    </span><span class="c1">-- Engine = 2 (Highest by default)</span>
 <span class="p">}</span>
 
 <span class="kd">local</span><span class="w"> </span><span class="nv">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">list</span><span class="p">(</span><span class="s2">&quot;Players&quot;</span><span class="p">)</span>
-<span class="nv">list</span><span class="p">:</span><span class="nc">schema</span><span class="p">(</span><span class="nv">dict</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Options are not inherited form list to variant</span>
+<span class="nv">list</span><span class="p">:</span><span class="nc">schema</span><span class="p">(</span><span class="nv">dict</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Options are not inherited from list to dict, except Mode</span>
 <span class="nv">list</span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span><span class="w"> </span><span class="c1">-- dict is logically equivalent to variant</span>
 </code></pre></div>
 <hr />
@@ -600,7 +692,7 @@ This is not an actual usage of player data</p>
 <span class="p">}</span>
 
 <span class="kd">local</span><span class="w"> </span><span class="nv">template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">list</span><span class="p">:</span><span class="nc">Template</span><span class="p">(</span><span class="nv">versioning</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Generates mock data</span>
-<span class="kd">local</span><span class="w"> </span><span class="nb">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">list</span><span class="p">:</span><span class="nc">Serialize</span><span class="p">(</span><span class="nv">template</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Still not inherited in sub-schemas</span>
+<span class="kd">local</span><span class="w"> </span><span class="nb">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">list</span><span class="p">:</span><span class="nc">Serialize</span><span class="p">(</span><span class="nv">template</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Mode applies to sub-schemas too</span>
 <span class="kd">local</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">list</span><span class="p">:</span><span class="nc">Load</span><span class="p">(</span><span class="nb">buffer</span><span class="p">,</span><span class="w"> </span><span class="nv">versioning</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Deserialized data</span>
 </code></pre></div>
 <hr />
@@ -620,7 +712,7 @@ This is not an actual usage of player data</p>
 <div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">variant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">tuple</span><span class="p">:</span><span class="nc">Variant</span><span class="p">()</span>
 
 <span class="nv">variant</span><span class="p">:</span><span class="nc">uint</span><span class="p">({</span><span class="w">      </span><span class="c1">-- Quantity</span>
-<span class="w">    </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Word&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nv">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w">      </span><span class="c1">-- Target index 2 explicitly</span>
 <span class="p">}):</span><span class="nc">uint</span><span class="p">({</span><span class="w">           </span><span class="c1">-- Price</span>
 <span class="w">    </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DWORD&quot;</span><span class="w">  </span><span class="c1">-- Index automatically increments to 3</span>

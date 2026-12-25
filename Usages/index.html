@@ -259,6 +259,44 @@
   
   
     <li class="md-tabs__item">
+      <a href="../Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../Samples/" class="md-tabs__link">
         
   
@@ -401,6 +439,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Samples/" class="md-nav__link">
         
   
@@ -512,6 +604,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#one-schema-three-ways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One Schema, Three Ways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-only-what-changed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send Only What Changed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Send Only What Changed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-match-everyone-watches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Match Everyone Watches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-changes-in-one-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several Changes in One Message
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-changed-by-the-player" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings Changed by the Player
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#optimize-cloud-storage-with-flexibility" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -519,6 +672,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Optimize Cloud Storage with Flexibility">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#old-servers-cannot-damage-new-saves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Old Servers Cannot Damage New Saves
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -573,10 +743,10 @@
 <p><strong>The Performance Edge:</strong> Layering <strong><code>Compress</code></strong> options on top of this flat stream squeezes the payload down to its absolute minimum size. Because the layout is already flat and predictable, Roblox’s underlying <code>EncodingService</code> can compress the buffer with incredibly low CPU overhead, resulting in blistering-fast execution speeds and minimal packet sizes over the wire.</p>
 </li>
 <li>
-<p><strong>Built-in Type Safeguards:</strong> The engine features native, hardcoded type-validation guardrails at the lowest level. For example, when using a numeric type which is not <code>number</code> (int, uint, float, ...), the engine actively blocks illegal or broken numbers like <code>NaN</code> (Not a Number) or <code>inf</code> (Infinity). It forces incoming data to conform strictly to the physics of that specific primitive boundary, catching malformed states and ensuring your code never has to deal with corrupt arithmetic.</p>
+<p><strong>Built-in Type Safeguards:</strong> The engine features native, hardcoded type-validation guardrails at the lowest level. For example, when using a numeric type which is not <code>number</code> (int, uint, float, id, ...), the engine actively blocks illegal or broken numbers like <code>NaN</code> (Not a Number) or <code>inf</code> (Infinity). It forces incoming data to conform strictly to the physics of that specific primitive boundary, catching malformed states and ensuring your code never has to deal with corrupt arithmetic.</p>
 </li>
 <li>
-<p><strong>Secure Inbound Validation:</strong> Beyond sheer performance, you can use <code>Sanitizers</code> directly inside your shared schema options to act as automated security checkpoints. When a client triggers a <code>RemoteFunction</code> or <code>RemoteEvent</code>, the server automatically routes the incoming unpacked data through your sanitization pipeline first. This allows you to clamp unexpected numbers, enforce maximum boundary lengths on user-submitted text, or catch malicious payloads seamlessly during the deserialization phase before the data ever reaches your core game logic.</p>
+<p><strong>Secure Inbound Validation:</strong> Beyond sheer performance, you can use <code>Sanitizers</code> directly inside your shared schema options to act as automated security checkpoints. When a client triggers a <code>RemoteFunction</code> or <code>RemoteEvent</code>, the server automatically routes the incoming unpacked data through your sanitization pipeline first. This allows you to clamp unexpected numbers, enforce maximum lengths on user-submitted text and <a href="../API/#structural-nested-types">lists</a>, or catch malicious payloads seamlessly during the deserialization phase before the data ever reaches your core game logic.</p>
 </li>
 <li>
 <ul>
@@ -597,13 +767,220 @@
 <div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">list</span><span class="p">(</span><span class="s2">&quot;Schema&quot;</span><span class="p">):</span><span class="nc">auto</span><span class="p">()</span>
 </code></pre></div>
 <hr />
+<h2 id="one-schema-three-ways"><strong>One Schema, Three Ways</strong></h2>
+<p>Define your data once. The same schema saves it, sends all of it, sends one part of it, or sends only what changed.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">What it holds</th>
+<th style="text-align: left;">Use it for</th>
+<th style="text-align: right;">Size of the example below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The schema</td>
+<td style="text-align: left;">Everything</td>
+<td style="text-align: left;">Saves, the first message to a player</td>
+<td style="text-align: right;">225 B</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#subschema"><code>:SubSchema()</code></a></td>
+<td style="text-align: left;">One part, always whole</td>
+<td style="text-align: left;">One item, one page, one tab of the interface</td>
+<td style="text-align: right;">10 B for an item</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="../API/#patch"><code>:Patch()</code></a></td>
+<td style="text-align: left;">Any fields, each can be left out</td>
+<td style="text-align: left;">Changes to a record the other side already has</td>
+<td style="text-align: right;">5 B for the coins</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Shared</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">Profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Profile&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Coins&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DWORD&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">dict</span><span class="p">(</span><span class="s2">&quot;Settings&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">settings</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">settings</span><span class="p">:</span><span class="nc">bool</span><span class="p">(</span><span class="s2">&quot;Music&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}):</span><span class="nc">bool</span><span class="p">(</span><span class="s2">&quot;Shadows&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">list</span><span class="p">(</span><span class="s2">&quot;Items&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">items</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">items</span><span class="p">:</span><span class="nc">dict</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">item</span><span class="p">)</span>
+<span class="w">            </span><span class="nv">item</span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Id&quot;</span><span class="p">):</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Level&quot;</span><span class="p">):</span><span class="nc">bool</span><span class="p">(</span><span class="s2">&quot;Equipped&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+
+<span class="c1">-- One part. Items is a list, so its SubSchema is what the list holds: one item</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nv">Profile</span><span class="p">:</span><span class="nc">SubSchema</span><span class="p">(</span><span class="s2">&quot;Items&quot;</span><span class="p">):</span><span class="nc">SubSchema</span><span class="p">(),</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">):</span><span class="nc">Build</span><span class="p">()</span>
+
+<span class="c1">-- What changed, in the profile or in a single item</span>
+<span class="nv">Profile</span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="s2">&quot;ProfilePatch&quot;</span><span class="p">)</span>
+<span class="nv">Item</span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="s2">&quot;ItemPatch&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Server</span>
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">data</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nv">tag</span><span class="p">):</span><span class="nc">Write</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nv">data</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">b</span>
+<span class="kr">end</span>
+
+<span class="nv">profileRemote</span><span class="p">:</span><span class="nc">FireClient</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="s2">&quot;Profile&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">profile</span><span class="p">))</span><span class="w">                 </span><span class="c1">-- On join: 225 B with 20 items</span>
+<span class="nv">itemAdded</span><span class="p">:</span><span class="nc">FireClient</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="s2">&quot;Item&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">profile</span><span class="p">.</span><span class="nv">Items</span><span class="p">[</span><span class="mf">3</span><span class="p">]))</span><span class="w">               </span><span class="c1">-- A new item: 10 B</span>
+<span class="nv">itemChanged</span><span class="p">:</span><span class="nc">FireClient</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="s2">&quot;ItemPatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="w"> </span><span class="p">}))</span><span class="w">        </span><span class="c1">-- It leveled up: 2 B, and its position</span>
+<span class="nv">profileChanged</span><span class="p">:</span><span class="nc">FireClient</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="s2">&quot;ProfilePatch&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Coins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1300</span><span class="w"> </span><span class="p">}))</span><span class="w">  </span><span class="c1">-- 5 B</span>
+
+<span class="c1">-- And the save, from the same schema</span>
+<span class="nv">store</span><span class="p">:</span><span class="nc">SetAsync</span><span class="p">(</span><span class="nv">key</span><span class="p">,</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;Profile&quot;</span><span class="p">):</span><span class="nc">Serialize</span><span class="p">(</span><span class="nv">profile</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Nested&quot;</span><span class="w"> </span><span class="p">}))</span>
+</code></pre></div>
+<ul>
+<li>A field added to the item is in the save, in the messages and in the patches, with its <code>Default</code> and <code>Sanitizers</code>. There is no second definition to keep in step.</li>
+<li>Lists are always whole in a patch: <code>{ Items = ... }</code> sends all of them. For one item, use the sub-schema of the list as above.</li>
+<li>Make the sub-schemas once, when the game starts, and register them with <a href="../API/#set"><code>PackIt.set()</code></a>. Each <code>:SubSchema()</code> call makes a new schema.</li>
+</ul>
+<hr />
+<h2 id="send-only-what-changed"><strong>Send Only What Changed</strong></h2>
+<p>When a record has many fields and only a few change at a time, sending all of it again wastes bandwidth. A <a href="../API/#patch">patch</a> sends the fields you choose, and <a href="../API/#apply"><code>:Apply()</code></a> puts them into the copy the other side has.</p>
+<ul>
+<li><strong>You decide what to send:</strong> PackIt does not compare or remember anything. Your system knows what changed, who needs it and when.</li>
+<li><strong>Send the whole record first:</strong> a patch can hold every field, so the first message and the changes can use the same schema and the same remote.</li>
+<li><strong>Use reliable remotes:</strong> if a patch is lost, that field stays wrong until it is sent again. For data that changes all the time, such as positions, send a small whole record on an <code>UnreliableRemoteEvent</code>.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Patch or SubSchema?</p>
+<p><a href="../API/#subschema"><code>:SubSchema()</code></a> takes one part of a schema, always the same, and sends all of it. It is enough when fields change in fixed groups. A patch covers the whole record, and every write can have different fields.</p>
+</div>
+<h4 id="a-match-everyone-watches">A Match Everyone Watches</h4>
+<p>A record with many fields, where one or two change at a time.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Shared</span>
+<span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Match&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Map&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Mode&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Round&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;TimeLeft&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">dict</span><span class="p">(</span><span class="s2">&quot;Score&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">score</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">score</span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Red&quot;</span><span class="p">):</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Blue&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">list</span><span class="p">(</span><span class="s2">&quot;Alive&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span><span class="w"> </span><span class="nv">list</span><span class="p">:</span><span class="nc">id</span><span class="p">()</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="s2">&quot;MatchPatch&quot;</span><span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Server</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">MatchPatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;MatchPatch&quot;</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">send</span><span class="p">(</span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">MatchPatch</span><span class="p">:</span><span class="nc">Write</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">player</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nv">remote</span><span class="p">:</span><span class="nc">FireClient</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="nv">remote</span><span class="p">:</span><span class="nc">FireAllClients</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
+<span class="kr">end</span>
+
+<span class="nv">Players</span><span class="p">.</span><span class="nv">PlayerAdded</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">player</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">send</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nv">match</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Everything, once</span>
+<span class="kr">end</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">redScores</span><span class="p">()</span>
+<span class="w">    </span><span class="nv">match</span><span class="p">.</span><span class="nv">Score</span><span class="p">.</span><span class="nv">Red</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">1</span>
+<span class="w">    </span><span class="nf">send</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Red</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">match</span><span class="p">.</span><span class="nv">Score</span><span class="p">.</span><span class="nv">Red</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- 3 bytes</span>
+<span class="kr">end</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Client</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">MatchPatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;MatchPatch&quot;</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">match</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="nv">remote</span><span class="p">.</span><span class="nv">OnClientEvent</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">MatchPatch</span><span class="p">:</span><span class="nc">Read</span><span class="p">(</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">MatchPatch</span><span class="p">:</span><span class="nc">Apply</span><span class="p">(</span><span class="nv">match</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">changes</span><span class="p">.</span><span class="nv">Score</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="nf">updateScore</span><span class="p">(</span><span class="nv">match</span><span class="p">.</span><span class="nv">Score</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="c1">-- Only what changed has to be redrawn</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="several-changes-in-one-message">Several Changes in One Message</h4>
+<p>When fields change many times per second, collect them and send them together. Each field is sent once, with its latest value.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="nv">field</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nv">value</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">match</span><span class="p">[</span><span class="nv">field</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">    </span><span class="nv">match</span><span class="p">[</span><span class="nv">field</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">value</span>
+<span class="w">    </span><span class="nv">changes</span><span class="p">[</span><span class="nv">field</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">value</span>
+<span class="kr">end</span>
+
+<span class="nv">task</span><span class="p">.</span><span class="nf">spawn</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span>
+<span class="w">    </span><span class="kr">while</span><span class="w"> </span><span class="nv">task</span><span class="p">.</span><span class="nf">wait</span><span class="p">(</span><span class="mf">0.1</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="nv">changes</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">continue</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">        </span><span class="nf">send</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">table</span><span class="p">.</span><span class="nf">clear</span><span class="p">(</span><span class="nv">changes</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="settings-changed-by-the-player">Settings Changed by the Player</h4>
+<p>Patches work from the client too: every field that arrives goes through its type and <code>Sanitizers</code>, as in a whole record.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Shared</span>
+<span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Settings&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">float</span><span class="p">(</span><span class="s2">&quot;Volume&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nv">Sanitizers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">)</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="nb">math</span><span class="p">.</span><span class="nf">clamp</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">bool</span><span class="p">(</span><span class="s2">&quot;Shadows&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">bool</span><span class="p">(</span><span class="s2">&quot;ShowNames&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="s2">&quot;SettingsPatch&quot;</span><span class="p">)</span>
+
+<span class="c1">-- Client: the player moved one slider</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;SettingsPatch&quot;</span><span class="p">):</span><span class="nc">Write</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Volume</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4</span><span class="w"> </span><span class="p">})</span>
+<span class="nv">remote</span><span class="p">:</span><span class="nc">FireServer</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span>
+
+<span class="c1">-- Server</span>
+<span class="nv">remote</span><span class="p">.</span><span class="nv">OnServerEvent</span><span class="p">:</span><span class="nc">Connect</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">player</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nf">typeof</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="s2">&quot;buffer&quot;</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span>
+
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">changes</span><span class="p">,</span><span class="w"> </span><span class="nv">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">pcall</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;SettingsPatch&quot;</span><span class="p">):</span><span class="nc">Read</span><span class="p">(</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">ok</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="nv">stop</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="nb">buffer</span><span class="p">.</span><span class="nf">len</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="c1">-- Not a valid patch</span>
+
+<span class="w">    </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;Settings&quot;</span><span class="p">):</span><span class="nc">Apply</span><span class="p">(</span><span class="nv">settings</span><span class="p">[</span><span class="nv">player</span><span class="p">],</span><span class="w"> </span><span class="nv">changes</span><span class="p">)</span>
+<span class="kr">end</span><span class="p">)</span>
+
+<span class="c1">-- Saving is always the whole record</span>
+<span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="nv">player</span><span class="p">:</span><span class="w"> </span><span class="nc">Player</span><span class="p">):</span><span class="w"> </span><span class="nc">buffer</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;Settings&quot;</span><span class="p">):</span><span class="nc">Serialize</span><span class="p">(</span><span class="nv">settings</span><span class="p">[</span><span class="nv">player</span><span class="p">],</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Nested&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="kr">end</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Something May Be Missing</p>
+<p>A patch cannot tell a field you left out on purpose from one you forgot. To check a whole record before you send it, use the schema: <code>PackIt.get("Match"):Load(match)</code> returns a clean copy, with the defaults filled in, or raises an error.</p>
+</div>
+<hr />
 <h2 id="optimize-cloud-storage-with-flexibility"><strong>Optimize Cloud Storage with Flexibility</strong></h2>
 <p>When saving game data to <strong>Roblox DataStores</strong>, <strong>MemoryStores</strong> or frameworks like <strong>ProfileService</strong>, your primary challenge isn’t network transit—it is long-term flexibility and the ability to safely update your data structures over time without hitting storage limits.</p>
 <ul>
 <li><strong>How it works:</strong> Roblox DataStores natively support saving raw binary buffers. By saving your data schemas using <code>"Nested"</code> mode, the engine isolates individual dictionaries with distinct structural boundaries, allocating space for new properties to be appended to any nested object layer. This layout is highly optimized for persistent data stores that continuously evolve over time.</li>
 <li><strong>The Storage Edge:</strong> This layout makes it incredibly easy to manage migrations, schema mutations, and backwards-compatible changes across different player versions. As your game expands and features are added, the nested layout ensures old profile data cleanly upgrades without breaking existing save states.</li>
-<li><strong>Compression Savings:</strong> Just like with flat mode, you can layer <strong><code>Compress</code></strong> options on top of your nested layout. This allows you to achieve massive storage optimizations—reducing DataStore footprints by <strong>up to 90%+</strong> compared to json while preserving full structural upgrade flexibility.</li>
+<li><strong>Compression Savings:</strong> Just like with flat mode, you can layer <strong><code>Compress</code></strong> options on top of your nested layout. Measure before you do it for DataStores: when a table is encoded with <code>HttpService:JSONEncode()</code>, Roblox already compresses the buffers inside it (from about 100 bytes up), so compressing twice saves nothing. This was observed in Studio and is not documented by Roblox. Use <code>Compress</code> where the buffer is sent as it is, such as remotes and MessagingService.</li>
+<li><strong>One Buffer per Item:</strong> For big collections (outfits, builds, inventories), save one buffer for each item instead of one for the whole profile. Only the items that changed need to be serialized again, and one unreadable item does not take the others with it.</li>
 </ul>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">outfit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;Outfit&quot;</span><span class="p">)</span>
+
+<span class="c1">-- Save</span>
+<span class="nv">data</span><span class="p">.</span><span class="nv">Outfits</span><span class="p">[</span><span class="nv">id</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">outfit</span><span class="p">:</span><span class="nc">Serialize</span><span class="p">(</span><span class="nv">value</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Nested&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="c1">-- Read</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">outfit</span><span class="p">:</span><span class="nc">Load</span><span class="p">(</span><span class="nv">data</span><span class="p">.</span><span class="nv">Outfits</span><span class="p">[</span><span class="nv">id</span><span class="p">])</span>
+</code></pre></div>
+<h4 id="old-servers-cannot-damage-new-saves">Old Servers Cannot Damage New Saves</h4>
+<p>After an update, servers with the old version keep running for a while. A player who goes from a new server to an old one brings a save the old one does not fully know. Loading it, dropping the new fields and saving it again would delete progress. PackIt refuses it instead, with an error you can recognize:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">ok</span><span class="p">,</span><span class="w"> </span><span class="nv">profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">pcall</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="s2">&quot;Profile&quot;</span><span class="p">):</span><span class="nc">Load</span><span class="p">(</span><span class="nv">saved</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span>
+<span class="kr">if</span><span class="w"> </span><span class="nv">ok</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="nv">profile</span><span class="w"> </span><span class="kr">end</span>
+
+<span class="kr">if</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">isNewer</span><span class="p">(</span><span class="nv">profile</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">    </span><span class="nv">player</span><span class="p">:</span><span class="nc">Kick</span><span class="p">(</span><span class="s2">&quot;This server is outdated, please join again.&quot;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- And do not save</span>
+<span class="w">    </span><span class="kr">return</span>
+<span class="kr">end</span>
+<span class="nf">error</span><span class="p">(</span><span class="nv">profile</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Something else is wrong</span>
+</code></pre></div>
+<p><code>:Load(saved, { ReadOnly = true })</code> reads it anyway, to show it, and PackIt refuses to save the result. See <a href="../API/#changing-a-schema">Changing a Schema</a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Adding Fields to Saved Data</p>
+<ul>
+<li>Append new fields at the end of their dictionary, with a <code>Default</code>.</li>
+<li>To change a type, or what a list contains, make a <a href="../API/#variant">variant</a>.</li>
+<li>Before updating a live game to a newer <a href="../API/#versioning">engine</a>, read how old servers are affected.</li>
+</ul>
+</div>
 <hr />
 <h2 id="_1"></h2>
 

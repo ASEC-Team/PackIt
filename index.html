@@ -261,6 +261,44 @@
   
   
     <li class="md-tabs__item">
+      <a href="Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="Samples/" class="md-tabs__link">
         
   
@@ -418,6 +456,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting Started
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Getting Started">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#performance-compression" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -427,8 +477,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#extensibility-community-contributions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -436,6 +486,33 @@
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-definition-for-saves-and-networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One Definition for Saves and Networking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saves-that-survive-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saves That Survive Updates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -553,6 +630,60 @@
   
   
     <li class="md-nav__item">
+      <a href="Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="Samples/" class="md-nav__link">
         
   
@@ -628,12 +759,52 @@
 </div>
 <h3 id="check-out-more-packit-compatible-products-at-asec-team">Check out more PackIt compatible products at <strong><a href="https://asec-team.github.io/">ASEC Team</a></strong></h3>
 <hr />
+<h2 id="getting-started"><strong>Getting Started</strong></h2>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">PackIt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">require</span><span class="p">(</span><span class="nv">game</span><span class="p">.</span><span class="nv">ReplicatedStorage</span><span class="p">.</span><span class="nv">PackIt</span><span class="p">)</span>
+
+<span class="c1">-- 1. Describe your data once</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">Profile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Profile&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Coins&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;DWORD&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Level&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nv">Sanitizers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kr">function</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="nb">math</span><span class="p">.</span><span class="nf">clamp</span><span class="p">(</span><span class="nv">value</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">500</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span><span class="w"> </span><span class="c1">-- Your own rules</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Title&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Rookie&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">list</span><span class="p">(</span><span class="s2">&quot;Items&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">list</span><span class="p">:</span><span class="nc">varchar</span><span class="p">()</span>
+<span class="w">    </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+
+<span class="c1">-- 2. A new player starts from the defaults</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Profile</span><span class="p">:</span><span class="nc">Template</span><span class="p">()</span>
+<span class="nv">data</span><span class="p">.</span><span class="nv">Coins</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">50</span>
+<span class="nv">data</span><span class="p">.</span><span class="nv">Items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">&quot;Sword&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Shield&quot;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">-- 3. Save it as a small buffer. Nested lets you add fields later</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Profile</span><span class="p">:</span><span class="nc">Serialize</span><span class="p">(</span><span class="nv">data</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Nested&quot;</span><span class="w"> </span><span class="p">})</span>
+
+<span class="c1">-- 4. Load it back: checked, and migrated if the schema has changed since</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Profile</span><span class="p">:</span><span class="nc">Load</span><span class="p">(</span><span class="nv">saved</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nv">loaded</span><span class="p">.</span><span class="nv">Coins</span><span class="p">,</span><span class="w"> </span><span class="nv">loaded</span><span class="p">.</span><span class="nv">Title</span><span class="p">,</span><span class="w"> </span><span class="err">#</span><span class="nv">loaded</span><span class="p">.</span><span class="nv">Items</span><span class="p">)</span><span class="w"> </span><span class="c1">--&gt; 150 Rookie 2</span>
+</code></pre></div>
+<p>See <a href="Samples/">Samples</a> to grow this schema step by step, and the <a href="API/">API</a> for every type and option.</p>
+<hr />
 <h3 id="performance-compression"><strong>Performance &amp; Compression</strong></h3>
-<p>PackIt is highly optimized for data efficiency, delivering an average <strong>65% reduction in data size</strong> compared to standard JSON encoding.</p>
-<p>When paired with Roblox's native buffer compression it scales even further achieving <strong>up to 90% size reduction</strong> against JSON.</p>
+<p>PackIt writes data <strong>74% to 80% smaller</strong> than standard JSON encoding, from a small record sent through a remote to a large nested player save.</p>
+<p>With Roblox's native buffer compression it reaches <strong>91% to 92% smaller</strong> than JSON, and stays 19% to 41% smaller than JSON that is compressed too. Engine 2 saves and loads a large profile about as fast as <code>JSONEncode</code> and <code>JSONDecode</code>, while it checks every value. See <a href="Performance/">Performance</a> for the measurements.</p>
 <p>This drastic footprint reduction minimizes bandwidth consumption, making it an ideal choice for both high-frequency network replication and storage-capped data persistence.</p>
 <h3 id="extensibility-community-contributions"><strong>Extensibility &amp; Community Contributions</strong></h3>
 <p>The framework is engineered from the ground up for high extensibility, allowing developers to scale its core capabilities effortlessly. Because the architecture decouples structural design from the underlying serialization logic, the community can easily implement and integrate custom <strong>Engines</strong>, <strong>Modes</strong>, and specialized <strong>Data Types</strong>. This ensures that PackIt can adapt to unique project demands and evolve alongside community-driven innovations.</p>
+<hr />
+<h3 id="one-definition-for-saves-and-networking"><strong>One Definition for Saves and Networking</strong></h3>
+<p>Describe your data once, and use the same schema everywhere:</p>
+<ul>
+<li><strong><a href="Usages/#optimize-cloud-storage-with-flexibility">Save it</a></strong>, and keep changing it: old saves are migrated when they load.</li>
+<li><strong><a href="Usages/#optimize-networking-and-cross-messaging">Send it</a></strong>, with every value checked by its type and your <code>Sanitizers</code> before your code sees it.</li>
+<li><strong><a href="Usages/#one-schema-three-ways">Send one part of it</a></strong> with <code>:SubSchema()</code>, such as a single item.</li>
+<li><strong><a href="Usages/#send-only-what-changed">Send only what changed</a></strong> with <code>:Patch()</code>: 5 bytes for a player's coins instead of the whole profile.</li>
+</ul>
+<h3 id="saves-that-survive-updates"><strong>Saves That Survive Updates</strong></h3>
+<p>A server still on the old version cannot damage a save made by the new one: PackIt refuses it with an error you can recognize, instead of loading it without the new fields and saving it back. See <a href="Usages/#old-servers-cannot-damage-new-saves">Old Servers Cannot Damage New Saves</a>.</p>
 <hr />
 <h2 id="core-concepts"><strong>Core Concepts</strong></h2>
 <h3 id="schema"><strong>Schema</strong></h3>
@@ -651,7 +822,12 @@
 <h3 id="engine"><strong>Engine</strong></h3>
 <p>The Engine determines the underlying serialization mechanics, dictating exactly how data is encoded into the buffer and how individual data types are managed. </p>
 <ul>
-<li><em>Abstraction:</em> Engine configurations are entirely self-contained within the serialized payload, meaning you do not need to specify or know the engine variant during deserialization.</li>
+<li>
+<p><em>Abstraction:</em> Engine configurations are entirely self-contained within the serialized payload, meaning you do not need to specify or know the engine variant during deserialization.</p>
+</li>
+<li>
+<p><em>Compatibility:</em> Payloads written by older engines always load. A PackIt that does not have a newer engine cannot read its payloads, see <a href="API/#versioning">Versioning</a> before updating a live game.</p>
+</li>
 </ul>
 <h3 id="mode"><strong>Mode</strong></h3>
 <p>Modes instruct engines on how to layout the serialized buffer based on specific performance and mutability requirements:</p>
@@ -662,14 +838,14 @@
 </li>
 <li>
 <p><strong>Nested Mode</strong>
-  Isolates individual dictionaries with distinct structural boundaries, allocating space for new properties to be appended to any nested object layer. This layout is highly optimized for persistent data stores that continuously evolve over time.</p>
+  Isolates individual dictionaries with distinct structural boundaries, allowing new properties to be appended to any nested object layer. This layout is highly optimized for persistent data stores that continuously evolve over time.</p>
 </li>
 </ul>
 <h3 id="fields"><strong>Fields</strong></h3>
 <p>Every data field in your schema pairs a <strong>Type Method</strong> with an optional <strong>Options Object</strong>. This gives you granular control over memory boundaries, fallback behaviors, and performance profiling before data ever touches the wire.</p>
 <p><strong>Fallback Defaults</strong></p>
 <ul>
-<li><strong>Automatic Guardrails:</strong> If a field is omitted at runtime, the engine seamlessly inserts your configured <code>Default</code> value.</li>
+<li><strong>Automatic Guardrails:</strong> If a field is omitted at runtime, the engine seamlessly inserts your configured <code>Default</code> value. Without a <code>Default</code>, a missing field is an error.</li>
 <li><strong>Instant Boilerplates:</strong> These values are used to mock out perfectly formatted, fresh data structures out of the box.</li>
 </ul>
 <p><strong>Sanitization Pipelines</strong></p>
@@ -677,8 +853,8 @@
 <li><strong>Inline Processing:</strong> <code>Sanitizers</code> are sequential arrays of functions executed automatically during serialization, deserialization and versioning changes.</li>
 <li><strong>Automated Cleanup:</strong> They intercept the runtime value along with its layout type string, allowing you to clamp numbers, normalize strings, or validate data on the fly.</li>
 </ul>
-<p><strong>Bit Budgets Sizes</strong>
-To maximize compression, numbers and enums are packed into precise bit-allocation boxes. If omitted, types default to their <strong>tightest possible memory footprint</strong> - BYTE, WORD, DWORD, QWORD.</p>
+<p><strong>Bit Budgets Sizes</strong></p>
+<p>To maximize compression, numbers and enums are packed into precise bit-allocation boxes. If omitted, types default to their <strong>tightest possible memory footprint</strong> - BYTE, WORD, TRIBYTE, DWORD, QWORD.</p>
 
 
 

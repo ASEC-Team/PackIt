@@ -14,7 +14,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../Samples/">
+        <link rel="next" href="../Changelog/">
       
       
         
@@ -251,6 +251,44 @@
     
   
   API
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Performance/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Performance
 
       </a>
     </li>
@@ -513,6 +551,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#isnewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .isNewer()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isreadonly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .isReadOnly()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .typed()
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -575,6 +646,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Write()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Read()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :CanRead()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variant" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -601,6 +705,28 @@
     <span class="md-ellipsis">
       
         :SubSchema()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#patch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Patch()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        :Apply()
       
     </span>
   </a>
@@ -683,6 +809,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Numeric Scalars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#small-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small Numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -741,6 +884,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#changing-a-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changing a Schema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#serialization" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -775,10 +929,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#lenght-options" class="md-nav__link">
+  <a href="#length-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Lenght Options
+        Length Options
       
     </span>
   </a>
@@ -882,6 +1036,60 @@
   
   
     <li class="md-nav__item">
+      <a href="../Changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../Samples/" class="md-nav__link">
         
   
@@ -952,29 +1160,29 @@
 <h1 id="api">API</h1>
 <h2 id="core-module">Core Module</h2>
 <h3 id="dict"><code>.dict()</code></h3>
-<p><div class="highlight"><pre><span></span><code><span class="nv">Packit</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
 </code></pre></div>
 Instantiates a new dictionary-based <code>Schema</code>. </p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>Packit.get(tag)</code>.</li>
+<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>PackIt.get(tag)</code>.</li>
 <li><code>...</code> <em>(string, optional)</em>: A list of optional alias names that can also be used to query this schema.</li>
 </ul>
 <p><strong>Returns:</strong> A <code>Schema</code> object configured for dictionary structures.</p>
 <hr />
 <h3 id="list"><code>.list()</code></h3>
-<p><div class="highlight"><pre><span></span><code><span class="nv">Packit</span><span class="p">.</span><span class="nf">list</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">list</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
 </code></pre></div>
 Instantiates a new list-based <code>Schema</code>.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>Packit.get(tag)</code>.</li>
+<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>PackIt.get(tag)</code>.</li>
 <li><code>...</code> <em>(string, optional)</em>: A list of optional alias names that can also be used to query this schema.</li>
 </ul>
 <p><strong>Returns:</strong> A <code>Schema</code> object configured for array/list structures.</p>
 <hr />
 <h3 id="tuple"><code>.tuple()</code></h3>
-<p><div class="highlight"><pre><span></span><code><span class="nv">Packit</span><span class="p">.</span><span class="nf">tuple</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">tuple</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
 </code></pre></div>
 Instantiates a new tuple-based <code>Schema</code>.</p>
 <p>Derived from the <a href="#dict">Dict Schema</a>, uses indexes as keys and a specialized builder for schemas and variants.</p>
@@ -994,7 +1202,7 @@ This creates extra overhead per-argument but can be usefull in some cases, does 
 </div>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>Packit.get(tag)</code>.</li>
+<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>PackIt.get(tag)</code>.</li>
 <li><code>...</code> <em>(string, optional)</em>: A list of optional alias names that can also be used to query this schema.</li>
 </ul>
 <p><strong>Returns:</strong> A <code>Schema</code> object configured for heterogeneous list structures.</p>
@@ -1011,22 +1219,22 @@ Instantiates a new schema using raw logic data retrieved via <a href="#logic"><c
 </code></pre></div>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>schemaType</code> <em>(<a href="#schematypes">SchemaTypes</a>)</em>: The target schema structure type matching the logic layout.</li>
-<li><code>logic</code> <em>(<a href="#schematizeddata">SchematizedData</a>)</em>: The schema logic representation to apply to the new instance.</li>
-<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>Packit.get(tag)</code>.</li>
+<li><code>schemaType</code> <em>(<a href="#type">SchemaTypes</a>)</em>: The target schema structure type matching the logic layout.</li>
+<li><code>logic</code> <em>(<a href="#logic">SchematizedData</a>)</em>: The schema logic representation to apply to the new instance.</li>
+<li><code>tag</code> <em>(string, optional)</em>: A unique identifier for the schema. If provided, the schema is registered globally and can be retrieved across different scripts using <code>PackIt.get(tag)</code>.</li>
 <li><code>...</code> <em>(string, optional)</em>: A list of optional alias names that can also be used to query this schema.</li>
 </ul>
 <p><strong>Returns:</strong> <code>Schema</code>: A newly initialized <code>Schema</code> object configured with the provided logic layout.</p>
 <hr />
 <h3 id="get"><code>.get()</code></h3>
-<p><div class="highlight"><pre><span></span><code><span class="nv">Packit</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span><span class="err">?</span>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
 </code></pre></div>
 Retrieves a previously registered schema from the global registry using its defined identifier or alias.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>tag</code> <em>(string)</em>: The identifier or alias assigned during the schema's creation.</li>
 </ul>
-<p><strong>Returns:</strong> The matching <code>Schema</code> object if found; otherwise throws an error.</p>
+<p><strong>Returns:</strong> The matching <code>Schema</code> object. Throws an error if no schema uses the tag, it never returns <code>nil</code>.</p>
 <hr />
 <h3 id="set"><code>.set()</code></h3>
 <p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nv">schema</span><span class="p">:</span><span class="w"> </span><span class="nc">Schema</span><span class="p">,</span><span class="w"> </span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="p">...:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
@@ -1034,11 +1242,40 @@ Retrieves a previously registered schema from the global registry using its defi
 Registers a schema instance to the global schema registry using a primary tag identifier and optional alias names. Useful for referencing dynamically generated schemas—such as those created via <a href="#subschema"><code>:SubSchema()</code></a>—across different scripts.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>schema</code> <em>(<a href="#schema">Schema</a>)</em>: The schema instance to register within the global store.</li>
+<li><code>schema</code> <em>(<a href="#schema-variant">Schema</a>)</em>: The schema instance to register within the global store.</li>
 <li><code>tag</code> <em>(string)</em>: A unique primary identifier tag for the schema, retrievable globally via <code>PackIt.get(tag)</code>.</li>
 <li><code>...</code> <em>(string, optional)</em>: Additional alias strings that can also be used to look up this registered schema.</li>
 </ul>
 <p><strong>Returns:</strong> The registered <code>Schema</code> object.</p>
+<hr />
+<h3 id="isnewer"><code>.isNewer()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">isNewer</span><span class="p">(</span><span class="nv">err</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span>
+</code></pre></div>
+Tells whether an error came from data written by a newer schema or PackIt: an unknown <code>Engine</code> or <code>Variant</code>, or fields this schema does not know. See <a href="#changing-a-schema">Changing a Schema</a>.</p>
+<p><strong>Returns:</strong> <code>true</code> for those errors, <code>false</code> for any other.</p>
+<hr />
+<h3 id="isreadonly"><code>.isReadOnly()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">isReadOnly</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span>
+<span class="nv">PackIt</span><span class="p">.</span><span class="nf">isPartial</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">):</span><span class="w"> </span><span class="nc">boolean</span>
+</code></pre></div>
+<code>isReadOnly</code> tells whether the data was loaded with <code>ReadOnly</code>, so <a href="#serialize"><code>:Serialize()</code></a> refuses it. <code>isPartial</code> also tells that fields this schema does not know were left out.</p>
+<hr />
+<h3 id="typed"><code>.typed()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nv">typed</span><span class="o">&lt;</span><span class="nv">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nv">schema</span><span class="p">:</span><span class="w"> </span><span class="nc">Schema</span><span class="p">):</span><span class="w"> </span><span class="nc">Typed</span><span class="p">&lt;</span><span class="nc">T</span><span class="p">&gt;</span>
+</code></pre></div>
+Gives a schema the type of its data, for the type checker. It returns the same schema: nothing changes at runtime.</p>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">Outfit</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nc">Name</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">,</span><span class="w"> </span><span class="nc">Likes</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">Outfit</span><span class="p">:</span><span class="w"> </span><span class="nc">PackIt</span><span class="p">.</span><span class="nc">Typed</span><span class="p">&lt;</span><span class="nc">Outfit</span><span class="p">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">typed</span><span class="p">(</span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Outfit&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Likes&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">())</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Outfit</span><span class="p">:</span><span class="nc">Load</span><span class="p">(</span><span class="nv">b</span><span class="p">)</span><span class="w"> </span><span class="c1">-- data is an Outfit</span>
+<span class="nv">Outfit</span><span class="p">:</span><span class="nc">Serialize</span><span class="p">({</span><span class="w"> </span><span class="nv">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- flagged: Name is a string, Likes is missing</span>
+</code></pre></div>
+<p><code>Typed&lt;T&gt;</code> has <a href="#load"><code>:Load()</code></a>, <a href="#serialize"><code>:Serialize()</code></a>, <a href="#deserialize"><code>:Deserialize()</code></a>, <a href="#write"><code>:Write()</code></a>, <a href="#read"><code>:Read()</code></a>, <a href="#apply"><code>:Apply()</code></a>, <a href="#bytes"><code>:Bytes()</code></a> and <a href="#template"><code>:Template()</code></a> with <code>T</code> as their data, and <a href="#canread"><code>:CanRead()</code></a>. The type is not checked against the schema, so keep them in step yourself. For the other methods, such as <a href="#subschema"><code>:SubSchema()</code></a>, use the schema before <code>typed()</code>.</p>
+<p><strong>Returns:</strong> The same schema, typed.</p>
 <hr />
 <h2 id="schema-variant">Schema &amp; Variant</h2>
 <p>The following methods are valid for both Dictionary and List Schemas, as well as their respective Variants.</p>
@@ -1046,7 +1283,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 <p><strong>Schemas Syntax:</strong>
 <div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Build</span><span class="p">():</span><span class="w"> </span><span class="nc">Schema</span>
 </code></pre></div></p>
-<p>Precomputes and compiles the internal logical structures of the schema and all its configured variants to optimize runtime serialization and deserialization pipelines.</p>
+<p>Precomputes the internal logical structures of the schema and all its configured variants, then compiles the latest variant for every engine and for sanitizing. Mistakes in the schema, such as an invalid <code>Size</code>, error here instead of at the first save. Older variants are compiled the first time they are read.</p>
 <div class="admonition success">
 <p class="admonition-title">Performance Recommendation: Always Call <code>:Build()</code> Post-Configuration</p>
 <p>It is highly recommended to invoke <code>:Build()</code> immediately after defining or modifying your schema structure (e.g., during initialization/startup). Pre-compiling layout logic prevents runtime overhead. If this method is omitted, the underlying layout structures will be computed dynamically on-demand during the very first serialization or deserialization operation, introducing an undesirable performance penalty on that initial payload cycle.</p>
@@ -1071,7 +1308,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 <p>Parses, sanitizes, and normalizes the provided data structure according to the target schema or variant configuration.</p>
 <div class="admonition info">
 <p class="admonition-title">Behavior &amp; Performance Optimization</p>
-<p>Setting <code>SkipSanitize</code> to <code>true</code> in <code>options</code> reduces load times by up to <strong>50%</strong>. Note that sanitization will still occur automatically for legacy data that requires merging with newer variants. Use this flag when working with trusted data payloads where all required fields are guaranteed and schema validation is unnecessary.</p>
+<p>Setting <code>SkipSanitize</code> to <code>true</code> in <code>options</code> reduces load times by 20% to 60% (<a href="../Performance/#what-skipsanitize-saves">measured</a>). Note that sanitization will still occur automatically for legacy data that requires merging with newer variants. Use this flag when working with trusted data payloads where all required fields are guaranteed and schema validation is unnecessary.</p>
 </div>
 <ul>
 <li><strong>Input Mutability:</strong> Accepts both raw serialized <code>buffer</code> formats and unencoded data tables (<code>DictData</code> / <code>ListData</code>).</li>
@@ -1083,6 +1320,10 @@ Registers a schema instance to the global schema registry using a primary tag id
 <li><code>options</code> <em>(<a href="#serialization">Serialization</a>, optional)</em>: Configuration settings governing output data structure versioning and used pipelines. Defaults to the latest available variant if omitted.</li>
 </ul>
 <p><strong>Returns</strong> <code>(DictData | ListData?)</code>: The fully parsed, sanitized, and normalized data structure.</p>
+<div class="admonition warning">
+<p class="admonition-title">Data From a Newer Schema</p>
+<p>A buffer with an <code>Engine</code> or <code>Variant</code> this schema does not know, or with fields it does not know, is refused with an error that <a href="#isnewer"><code>PackIt.isNewer()</code></a> recognizes. Pass <code>ReadOnly = true</code> to read it anyway. See <a href="#changing-a-schema">Changing a Schema</a>.</p>
+</div>
 <hr />
 <h3 id="serialize"><code>:Serialize()</code></h3>
 <p><strong>Dictionary Schema Syntax:</strong>
@@ -1093,7 +1334,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 </code></pre></div></p>
 <div class="admonition tip">
 <p class="admonition-title">Performance Optimization</p>
-<p>Setting <code>SkipSanitize</code> to <code>true</code> in <code>options</code> reduces serialization times by up to <strong>50%</strong>. Use this flag when working with trusted data payloads that contain all required fields and do not require schema validation.</p>
+<p>Setting <code>SkipSanitize</code> to <code>true</code> in <code>options</code> reduces serialization times by 30% to 50% (<a href="../Performance/#what-skipsanitize-saves">measured</a>). Use this flag when working with trusted data payloads that contain all required fields and do not require schema validation.</p>
 </div>
 <p>Encodes and packs the provided runtime data structure into a highly optimized binary stream. The resulting layout dynamically adapts to the selected serialization engine, structure layout mode, and compression algorithms, embedding all metadata necessary for fault-tolerant deserialization directly within the payload.</p>
 <ul>
@@ -1109,15 +1350,15 @@ Registers a schema instance to the global schema registry using a primary tag id
 <hr />
 <h3 id="deserialize"><code>:Deserialize()</code></h3>
 <p><strong>Dictionary Schema Syntax:</strong>
-<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Deserialize</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="p">,</span><span class="w"> </span><span class="nv">skipSanitize</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">DictData</span><span class="p">,</span><span class="w"> </span><span class="nc">number</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Deserialize</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">Serialization</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">boolean</span><span class="p">)</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">DictData</span><span class="p">,</span><span class="w"> </span><span class="nc">number</span><span class="p">)</span>
 </code></pre></div></p>
 <p><strong>List &amp; Tuple Schema Syntax:</strong>
-<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Deserialize</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="p">,</span><span class="w"> </span><span class="nv">skipSanitize</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">ListData</span><span class="p">,</span><span class="w"> </span><span class="nc">number</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Deserialize</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="nc">Serialization</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">boolean</span><span class="p">)</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">ListData</span><span class="p">,</span><span class="w"> </span><span class="nc">number</span><span class="p">)</span>
 </code></pre></div></p>
-<p>Decodes a raw binary stream back into its runtime table representation exactly as it was written, without applying any automated data migration or structural upgrading, sanitization is applied anyway.</p>
+<p>Decodes a raw binary stream back into its runtime table representation exactly as it was written, without applying any automated data migration or structural upgrading. Sanitization is applied, unless you skip it.</p>
 <div class="admonition tip">
 <p class="admonition-title">Performance Optimization</p>
-<p>Passing <code>skipSanitize</code> as <code>true</code> reduces deserialization times by up to <strong>50%</strong>. Use this flag when working with trusted data payloads that contain all required fields and do not require schema validation.</p>
+<p>Passing <code>true</code>, or <code>{ SkipSanitize = true }</code>, reduces deserialization times by 20% to 60% (<a href="../Performance/#what-skipsanitize-saves">measured</a>). Use this flag when working with trusted data payloads that contain all required fields and do not require schema validation.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Usage Recommendation: Prefer <code>:Load()</code></p>
@@ -1132,7 +1373,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 <p><code>data</code> <em>(buffer)</em>: The compact binary stream to be deserialized.</p>
 </li>
 <li>
-<p><code>SkipSanitize</code><em> </em>(boolean, optional)* Skips the sanitization pipeline.</p>
+<p><code>options</code> <em>(<a href="#serialization">Serialization</a> | boolean, optional)</em>: <code>true</code> is a shortcut for <code>{ SkipSanitize = true }</code>. The engine, mode, variant and compression always come from the payload.</p>
 </li>
 </ul>
 <p><strong>Returns</strong></p>
@@ -1140,6 +1381,60 @@ Registers a schema instance to the global schema registry using a primary tag id
 <li><code>(DictData | ListData)</code>: The decoded data structure at its native, serialized variant version.</li>
 <li><code>number</code>: The versioning of the variant of the schema in question.</li>
 </ul>
+<p>Data from a newer schema is refused as in <a href="#load"><code>:Load()</code></a>, and <code>ReadOnly</code> works the same.</p>
+<hr />
+<h3 id="write"><code>:Write()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Write</span><span class="p">(</span><span class="nv">b</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">offset</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">DictData</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">ListData</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Serialization</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">number</span><span class="p">,</span><span class="w"> </span><span class="nc">buffer</span><span class="p">)</span>
+</code></pre></div>
+Writes the data into a buffer you own, at <code>offset</code>, without PackIt's 5-byte header. It is meant for remotes: put a payload next to your own bytes, or several payloads in one buffer. <a href="https://asec-team.github.io/FortRoute/">FortRoute</a> sends its payloads this way.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Two payloads in one buffer</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">offset</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Move</span><span class="p">:</span><span class="nc">Write</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nv">move</span><span class="p">)</span>
+<span class="nv">offset</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">:</span><span class="nc">Write</span><span class="p">(</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">offset</span><span class="p">,</span><span class="w"> </span><span class="nv">entity</span><span class="p">)</span><span class="w"> </span><span class="c1">-- No room left: b is now a bigger copy</span>
+
+<span class="c1">-- The other side, in the same order</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">move</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Move</span><span class="p">:</span><span class="nc">Read</span><span class="p">(</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">entity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Entity</span><span class="p">:</span><span class="nc">Read</span><span class="p">(</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="nv">at</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Never Save It</p>
+<p>Nothing in the bytes tells which <code>Variant</code> and <code>Mode</code> wrote them, so <a href="#load"><code>:Load()</code></a> cannot read them, and data from an older schema cannot be recognized. Use <a href="#serialize"><code>:Serialize()</code></a> for anything you store, or send between servers of different versions.</p>
+</div>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>b</code> <em>(buffer, optional)</em>: Where to write. With <code>nil</code>, a new buffer that ends where the data ends.</li>
+<li><code>offset</code> <em>(number, optional)</em>: Where the data starts. Defaults to <code>0</code>.</li>
+<li><code>data</code> <em>(DictData | ListData)</em>: The data, checked against the schema as in <a href="#serialize"><code>:Serialize()</code></a>.</li>
+<li><code>options</code> <em>(<a href="#serialization">Serialization</a>, optional)</em>: <code>Mode</code>, <code>Variant</code>, <code>SkipSanitize</code> and <code>StrictPayload</code>. <code>Compress</code>, <code>ReadOnly</code> and an <code>Engine</code> other than the newest raise an error.</li>
+</ul>
+<p><strong>Returns</strong></p>
+<ul>
+<li><code>number</code>: The offset after the data.</li>
+<li><code>buffer</code>: The buffer. When <code>b</code> had no room, it is a bigger copy of it, so always use the returned one: <code>b</code> may be partly written.</li>
+</ul>
+<hr />
+<h3 id="read"><code>:Read()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Read</span><span class="p">(</span><span class="nv">b</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="p">,</span><span class="w"> </span><span class="nv">offset</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Serialization</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="nv">stop</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">DictData</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">ListData</span><span class="p">,</span><span class="w"> </span><span class="nc">number</span><span class="p">)</span>
+</code></pre></div>
+Reads what <a href="#write"><code>:Write()</code></a> wrote. Pass the same <code>Mode</code> and <code>Variant</code>.</p>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>b</code> <em>(buffer)</em>: The buffer.</li>
+<li><code>offset</code> <em>(number, optional)</em>: Where the data starts. Defaults to <code>0</code>.</li>
+<li><code>options</code> <em>(<a href="#serialization">Serialization</a>, optional)</em>: The same as in <a href="#write"><code>:Write()</code></a>.</li>
+<li><code>stop</code> <em>(number, optional)</em>: Where the data must end at most, the end of <code>b</code> by default. Data that goes past it raises an error.</li>
+</ul>
+<p><strong>Returns</strong></p>
+<ul>
+<li><code>(DictData | ListData)</code>: The data, sanitized unless you skip it.</li>
+<li><code>number</code>: The offset after the data. If it is before <code>stop</code>, some bytes were not read: check it when the data comes from a client.</li>
+</ul>
+<hr />
+<h3 id="canread"><code>:CanRead()</code></h3>
+<p><strong>Schemas Syntax:</strong>
+<div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">CanRead</span><span class="p">(</span><span class="nv">data</span><span class="p">:</span><span class="w"> </span><span class="nc">buffer</span><span class="p">):</span><span class="w"> </span><span class="p">(</span><span class="nc">boolean</span><span class="p">,</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">)</span>
+</code></pre></div></p>
+<p>Checks the payload's header without reading it: whether this schema knows its <code>Engine</code> and <code>Variant</code>. Fields this schema does not know are only found while reading, so <a href="#load"><code>:Load()</code></a> can still refuse a payload that passes.</p>
+<p><strong>Returns</strong> <code>boolean</code>, and the reason when it is <code>false</code>.</p>
 <hr />
 <h3 id="variant"><code>:Variant()</code></h3>
 <p><strong>Schemas Syntax:</strong>
@@ -1148,7 +1443,8 @@ Registers a schema instance to the global schema registry using a primary tag id
 <p>Instantiates a new schema variant, allowing for backward-compatible structural iterations, incremental property additions, or type overrides on an existing schema configuration.</p>
 <div class="admonition info">
 <p class="admonition-title">Version Assignment: Sequential vs. Explicit</p>
-<p>If the <code>version</code> parameter is omitted, the framework automatically assigns an incremental version index at runtime based on the order in which the variants are declared. For strict production tracking, you can explicitly pass a custom version number to freeze and isolate its historical identification.</p>
+<p>If the <code>version</code> parameter is omitted, the framework automatically assigns an incremental version index at runtime based on the order in which the variants are declared. For strict production tracking, you can explicitly pass the version number: it documents the version in your code, and it errors if a variant was removed or declared out of order.</p>
+<p>The number must be the next one: <code>2</code> for the first <code>:Variant()</code> of a schema (the schema itself is <code>1</code>), then <code>3</code>, and so on. Any other number errors.</p>
 </div>
 <ul>
 <li><strong>Incremental Evolution:</strong> Provides a clean boundary to append new properties or modify existing schema data fields without corrupting the historical parsing layout of older versions.</li>
@@ -1156,7 +1452,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 </ul>
 <p><strong>Parameters</strong></p>
 <ul>
-<li><code>version</code> <em>(number, optional)</em>: An explicit identifier for this specific schema generation. If omitted, the system defaults to sequential ordered assignment at runtime.</li>
+<li><code>version</code> <em>(number, optional)</em>: The version of this schema generation, it must be the next one in order. If omitted, the next one is assigned.</li>
 </ul>
 <p><strong>Returns</strong> <code>Variant</code>: Returns the newly instantiated variant instance, allowing for fluent method chaining to build out the new variant's unique structural layout.</p>
 <hr />
@@ -1178,9 +1474,21 @@ Registers a schema instance to the global schema registry using a primary tag id
 </ul>
 <p><strong>Parameters</strong></p>
 <ul>
-<li><code>options</code> <em>(<a href="#versioning">Versioning</a>, optional)</em>: Configuration settings pointing to the specific schema variant target you want to generate a mockup for.</li>
+<li><code>options</code> <em>(<a href="#versioning">Versioning</a>, optional)</em>: Configuration settings pointing to the specific schema variant target you want to generate a mockup for. Also accepts <code>Lists = true</code>, the same as the <code>lists</code> parameter.</li>
 <li><code>lists</code> <em>(boolean, optional)</em>: Instructs the template generator to enforce a minimum length of one item inside every array block when set to <code>true</code>.</li>
 </ul>
+<div class="highlight"><pre><span></span><code><span class="nv">schema</span><span class="p">:</span><span class="nc">Template</span><span class="p">()</span><span class="w">                  </span><span class="c1">-- Latest variant, empty lists</span>
+<span class="nv">schema</span><span class="p">:</span><span class="nc">Template</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">         </span><span class="c1">-- Latest variant, one item in each list</span>
+<span class="nv">schema</span><span class="p">:</span><span class="nc">Template</span><span class="p">({</span><span class="w"> </span><span class="nv">Lists</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span><span class="w">  </span><span class="c1">-- Same as above</span>
+<span class="nv">schema</span><span class="p">:</span><span class="nc">Template</span><span class="p">({</span><span class="w"> </span><span class="nv">Variant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">})</span><span class="w">   </span><span class="c1">-- As the first variant was</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Set a <code>Default</code> for <code>enum</code></p>
+<ul>
+<li>A <code>bool</code> without a <code>Default</code> is <code>false</code>, in templates and in old data migrated to a variant that adds it. Before this version it was <code>true</code>.</li>
+<li>An <code>enum</code> without a valid <code>Default</code> gets a placeholder that is not one of its <code>Values</code>. Replace it before serializing, or <code>:Serialize()</code> will error.</li>
+</ul>
+</div>
 <p><strong>Returns</strong> <code>DictData | ListData</code>: A completely fresh, sanitized runtime data table prepared for application state mutation or sandbox initialization.</p>
 <hr />
 <h3 id="subschema"><code>:SubSchema()</code></h3>
@@ -1194,7 +1502,15 @@ Registers a schema instance to the global schema registry using a primary tag id
 <div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">SubSchema</span><span class="p">(</span><span class="nv">options</span><span class="p">:</span><span class="w"> </span><span class="nc">Versioning</span><span class="err">?</span><span class="p">):</span><span class="w"> </span><span class="nc">Schema</span>
 </code></pre></div></p>
 <p>Returns a fresh new schema without variants, configured as an image of the sub-schema generated using <a href="#logic"><code>:Logic()</code></a> at the given <a href="#versioning">versioning</a> of the selected key, index, or content type of the list. Allows chainable calls to deep dive into schemas.</p>
-<p>If the selected entry or type is a value-type instead of a schema, it returns a list schema of the corresponding value-type. </p>
+<p>If the selected entry or type is a value-type instead of a schema, it returns a list schema of the corresponding value-type.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- One item of the inventory, for a message that carries only that</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nv">Profile</span><span class="p">:</span><span class="nc">SubSchema</span><span class="p">(</span><span class="s2">&quot;Items&quot;</span><span class="p">):</span><span class="nc">SubSchema</span><span class="p">(),</span><span class="w"> </span><span class="s2">&quot;Item&quot;</span><span class="p">):</span><span class="nc">Build</span><span class="p">()</span>
+</code></pre></div>
+<p>See <a href="../Usages/#one-schema-three-ways">One Schema, Three Ways</a> for when to use it, and when a <a href="#patch">patch</a> is better.</p>
+<div class="admonition warning">
+<p class="admonition-title">Embedded Schemas Are Returned As They Are</p>
+<p>On a field made with <a href="#structural-nested-types"><code>:schema()</code></a>, the method returns the embedded schema itself, not a copy with its variants removed. Editing it edits the original schema.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Schema Building</p>
 <p>Use <a href="#build"><code>:Build()</code></a> on the returned schema once you have edited it. While calls to other methods may automatically trigger a build, rebuilding after changes ensures correctness.</p>
@@ -1209,6 +1525,132 @@ Registers a schema instance to the global schema registry using a primary tag id
 <li><code>options</code> <em>(<a href="#versioning">Versioning</a>, optional)</em>: Configuration settings pointing to the specific schema variant target to inherit logic from.</li>
 </ul>
 <p><strong>Returns:</strong> <code>Schema</code>: A completely fresh Dictionary, List, or Tuple schema inheriting logic from the targeted parent entry.</p>
+<hr />
+<h3 id="patch"><code>:Patch()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="nv">tag</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="err">?</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nv">aliases</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">):</span><span class="w"> </span><span class="nc">Patch</span>
+</code></pre></div>
+Returns a schema with the same fields, where each one can be left out: write only the fields that changed, and put them into the other side's copy with <a href="#apply"><code>:Apply()</code></a>. With a <code>tag</code> it is registered, so <a href="#get"><code>.get()</code></a> and <a href="https://asec-team.github.io/FortRoute/">FortRoute</a> find it. See <a href="../Usages/#send-only-what-changed">Send Only What Changed</a> for complete examples.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">Enemy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Enemy&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Health&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">floatVec3</span><span class="p">(</span><span class="s2">&quot;Position&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">dict</span><span class="p">(</span><span class="s2">&quot;Stats&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">stats</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">stats</span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Speed&quot;</span><span class="p">):</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Power&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">EnemyPatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Enemy</span><span class="p">:</span><span class="nc">Patch</span><span class="p">(</span><span class="s2">&quot;EnemyPatch&quot;</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">EnemyPatch</span><span class="p">:</span><span class="nc">Write</span><span class="p">(</span><span class="kc">nil</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="nv">Stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- 4 bytes</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">EnemyPatch</span><span class="p">:</span><span class="nc">Read</span><span class="p">(</span><span class="nv">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="c1">--&gt; { Health = 80, Stats = { Speed = 20 } }</span>
+</code></pre></div>
+<p>One bit for each field tells whether it is there, so a patch costs 1 byte for every 8 fields, plus the fields it has. A whole record is a patch with every field: the same schema can send both.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">In a patch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Primitives, vectors, <code>auto</code>, <code>enum</code>...</td>
+<td style="text-align: left;">Checked and sanitized as usual, when they are there</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:dict()</code></td>
+<td style="text-align: left;">Can hold only some of its own fields, with their own bits</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:dict()</code> with its own <code>Sanitizers</code></td>
+<td style="text-align: left;">Whole, because the sanitizer expects every field</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>:list()</code>, <code>:tuple()</code>, <code>:schema()</code></td>
+<td style="text-align: left;">Whole</td>
+</tr>
+</tbody>
+</table>
+<p>Measured in Studio on an entity with 9 fields:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Bytes</th>
+<th style="text-align: right;"><code>:Write()</code></th>
+<th style="text-align: right;"><code>:Read()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Whole record, with its schema</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">1.7 µs</td>
+<td style="text-align: right;">1.1 µs</td>
+</tr>
+<tr>
+<td style="text-align: left;">Whole record, as a patch</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">2.2 µs</td>
+<td style="text-align: right;">1.8 µs</td>
+</tr>
+<tr>
+<td style="text-align: left;">2 fields</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1.2 µs</td>
+<td style="text-align: right;">0.8 µs</td>
+</tr>
+<tr>
+<td style="text-align: left;">1 field</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.0 µs</td>
+<td style="text-align: right;">0.6 µs</td>
+</tr>
+</tbody>
+</table>
+<p>Data that is always sent whole is faster with its own schema.</p>
+<ul>
+<li>A field that is left out stays out: it does not take its <code>Default</code>, and it is not an error.</li>
+<li>A field the schema does not have raises an error, so a misspelled name is not lost silently. Not with <code>SkipSanitize</code>, which leaves it out.</li>
+<li>It follows the schema it was made from, always at its latest variant.</li>
+<li>Only dictionaries can be patched, and a patch cannot be a field of another schema.</li>
+</ul>
+<p>A patch has <a href="#write"><code>:Write()</code></a>, <a href="#read"><code>:Read()</code></a>, <a href="#apply"><code>:Apply()</code></a>, <a href="#template"><code>:Template()</code></a> (the whole record), <a href="#build"><code>:Build()</code></a> (compiles it before its first use) and <a href="#type"><code>:Type()</code></a> (<code>"Patch"</code>). <code>:Write()</code> and <code>:Read()</code> take the same options, except <code>Variant</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Never Save It</p>
+<p>Like everything made with <a href="#write"><code>:Write()</code></a>, a patch only makes sense to who has the same schema. <code>:Serialize()</code> and <code>:Load()</code> raise an error on it: save the whole record, with the schema it was made from.</p>
+</div>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>tag</code> <em>(string, optional)</em>: The name to register the patch with.</li>
+<li><code>...aliases</code> <em>(string, optional)</em>: Other names for it.</li>
+</ul>
+<p><strong>Returns:</strong> <code>Patch</code></p>
+<hr />
+<h3 id="apply"><code>:Apply()</code></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nv">Schema</span><span class="p">:</span><span class="nc">Apply</span><span class="p">(</span><span class="nv">state</span><span class="p">:</span><span class="w"> </span><span class="nc">DictData</span><span class="p">,</span><span class="w"> </span><span class="nv">patch</span><span class="p">:</span><span class="w"> </span><span class="nc">DictData</span><span class="p">):</span><span class="w"> </span><span class="nc">DictData</span>
+</code></pre></div>
+Puts the fields of a patch into <code>state</code>. It works on the schema and on its <a href="#patch">patch</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;Oni&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100</span><span class="p">,</span><span class="w"> </span><span class="nv">Position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Vector3</span><span class="p">.</span><span class="nv">zero</span><span class="p">,</span><span class="w"> </span><span class="nv">Stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16</span><span class="p">,</span><span class="w"> </span><span class="nv">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="nv">Enemy</span><span class="p">:</span><span class="nc">Apply</span><span class="p">(</span><span class="nv">state</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">80</span><span class="p">,</span><span class="w"> </span><span class="nv">Stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">20</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">})</span>
+<span class="c1">--&gt; { Name = &quot;Oni&quot;, Health = 80, Position = Vector3.zero, Stats = { Speed = 20, Power = 5 } }</span>
+</code></pre></div>
+<ul>
+<li>Dictionaries made with <code>:dict()</code> are merged. Everything else is replaced, lists included.</li>
+<li>Fields hold their new value, not a difference, so applying the same patch twice changes nothing.</li>
+<li>An empty <code>state</code> is fine: a patch with every field fills it.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Changes <code>state</code> in Place</p>
+<p>Tables such as lists are not copied: <code>state</code> keeps the ones of the patch. When you apply the same patch to more than one table, clone them first.</p>
+</div>
+<p><strong>Parameters</strong></p>
+<ul>
+<li><code>state</code> <em>(DictData)</em>: The table to change.</li>
+<li><code>patch</code> <em>(DictData)</em>: The fields to put in it. It is not sanitized: <a href="#read"><code>:Read()</code></a> already did it.</li>
+</ul>
+<p><strong>Returns:</strong> <code>state</code></p>
 <hr />
 <h3 id="logic"><code>:Logic()</code></h3>
 <p><strong>Dictionary Schema Syntax:</strong>
@@ -1271,12 +1713,12 @@ Registers a schema instance to the global schema registry using a primary tag id
 <div class="admonition danger">
 <p class="admonition-title">Critical Structure Warning: Method Execution Order</p>
 <p>The precise sequential order in which schema-building methods are invoked directly determines the underlying buffer allocation layout. Arbitrarily altering this execution order will break layout alignment, resulting in data corruption or deserialization failures when loading existing persistent data stores.</p>
-<p>Depending on your active serialization mode, you can safely append new properties to the end of the schema or within individual dictionaries without creating a new variant. However, structural modifications must be handled with extreme care to preserve data integrity.</p>
+<p>Depending on your active serialization mode, you can safely append new properties to the end of the schema (<code>Flat</code>) or of any individual dictionary (<code>Nested</code>) without creating a new variant. Give every property you add a <code>Default</code>, old data does not have it. Changing the type of a property, or the element type of a list, always needs a new <a href="#variant">variant</a>. However, structural modifications must be handled with extreme care to preserve data integrity.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Allocation Baseline: Minimum Sizing Defaults</p>
 <p>By default, all primitive, numeric, and scalar types initialize and build their layouts starting from their lowest possible allocable byte size. </p>
-<p>If your application needs to handle larger numeric ranges, longer structural strings, or higher-capacity byte boundaries, you <strong>must</strong> explicitly define and configure these limits inside the type's optional configuration block (such as specifying parameters within <a href="#entry-options">Entry Options</a>, <a href="#lenght-options">Lenght Options</a>, or <a href="#enum-options">Enum Options</a>). Leaving options omitted locks the property to its tightest, most memory-optimized footprint.</p>
+<p>If your application needs to handle larger numeric ranges, longer structural strings, or higher-capacity byte boundaries, you <strong>must</strong> explicitly define and configure these limits inside the type's optional configuration block (such as specifying parameters within <a href="#entry-options">Entry Options</a>, <a href="#length-options">Length Options</a>, or <a href="#enum-options">Enum Options</a>). Leaving options omitted locks the property to its tightest, most memory-optimized footprint.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Syntax Variation</p>
@@ -1305,35 +1747,53 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><code>:schema(key, schema, options?)</code></td>
 <td style="text-align: left;"><code>:schema(schema, options?)</code></td>
 <td style="text-align: left;"><code>:schema(schema, options?)</code></td>
-<td style="text-align: left;">Embeds an external <code>Schema</code> or <code>Variant</code> definition directly into the current layout. <strong><a href="#serialization">Serialization</a> options are not inherited from the current schema.</strong></td>
+<td style="text-align: left;">Embeds an external <code>Schema</code> or <code>Variant</code> definition directly into the current layout. <strong><a href="#serialization">Serialization</a> options are not inherited from the current schema, except <code>Mode</code>, <code>SkipSanitize</code> and <code>StrictPayload</code>.</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>dict</code></strong></td>
-<td style="text-align: left;"><code>:dict(key, callback)</code></td>
-<td style="text-align: left;"><code>:dict(callback)</code></td>
-<td style="text-align: left;"><code>:dict(callback, tupleOptions?)</code></td>
+<td style="text-align: left;"><code>:dict(key, callback, options?)</code></td>
+<td style="text-align: left;"><code>:dict(callback, options?)</code></td>
+<td style="text-align: left;"><code>:dict(callback, options?)</code></td>
 <td style="text-align: left;">Creates an inline sub-dictionary, passing a temporary <code>DictVariant</code> to the callback configuration function.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>list</code></strong></td>
-<td style="text-align: left;"><code>:list(key, callback)</code></td>
-<td style="text-align: left;"><code>:list(callback)</code></td>
-<td style="text-align: left;"><code>:list(callback, tupleOptions?)</code></td>
-<td style="text-align: left;">Creates an inline sub-list array, passing a temporary <code>ListVariant</code> to the callback configuration function.</td>
+<td style="text-align: left;"><code>:list(key, callback, options?)</code></td>
+<td style="text-align: left;"><code>:list(callback, options?)</code></td>
+<td style="text-align: left;"><code>:list(callback, options?)</code></td>
+<td style="text-align: left;">Creates an inline sub-list array, passing a temporary <code>ListVariant</code> to the callback configuration function. Engine 1 lists hold up to 65,535 items.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>tuple</code></strong></td>
-<td style="text-align: left;"><code>:tuple(key, callback)</code></td>
-<td style="text-align: left;"><code>:tuple(callback)</code></td>
-<td style="text-align: left;"><code>:tuple(callback, tupleOptions?)</code></td>
+<td style="text-align: left;"><code>:tuple(key, callback, options?)</code></td>
+<td style="text-align: left;"><code>:tuple(callback, options?)</code></td>
+<td style="text-align: left;"><code>:tuple(callback, options?)</code></td>
 <td style="text-align: left;">Creates an inline heterogeneous list, passing a temporary <code>TupleVariant</code> to the callback configuration function.</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">Important Layout Warning: Serialization Options Are Not Inherited</p>
-<p>When utilizing the <strong><a href="#structural-nested-types"><code>:schema()</code></a></strong> type builder to embed external configurations, please note that any <a href="#serialization">Serialization</a> <code>options</code> (such as engine versions, layout modes, or specific variant configurations) assigned to the parent schema or current variant are <strong>not</strong> implicitly inherited by the child schema.</p>
-<p>If your serialization strategies depend on explicit parameters (e.g., maintaining full persistence, partial data store persistence, or specialized structural tracking), you <strong>must</strong> provide those options directly inside the <code>:schema()</code> configuration call. Failing to pass these overrides will result in the nested schema falling back to its default runtime engine layout.</p>
+<p class="admonition-title">Important Layout Warning: Which Serialization Options Are Inherited</p>
+<p>An embedded schema takes its <a href="#serialization">Serialization</a> options from the <code>options</code> of the <strong><a href="#structural-nested-types"><code>:schema()</code></a></strong> call, not from the schema that contains it:</p>
+<ul>
+<li><strong><code>Mode</code></strong> always comes from the parent. A <code>Mode</code> passed to <code>:schema()</code> is ignored, so saving the parent with <code>"Nested"</code> is enough.</li>
+<li><strong><code>SkipSanitize</code></strong> and <strong><code>StrictPayload</code></strong> come from the parent, unless <code>:schema()</code> sets them. <code>SkipSanitize = false</code> there still sanitizes the embedded schema when the parent skips, and <code>StrictPayload = false</code> lets it keep extra keys under a strict parent.</li>
+<li><strong><code>Variant</code></strong> and <strong><code>Engine</code></strong> are its own: its payload records them, so it can change version apart from the parent. Without them it uses its latest variant and the default engine.</li>
+<li><strong><code>Compress</code></strong> is not allowed in an embedded schema.</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Sanitizers on Lists and Dictionaries</p>
+<p><code>:list()</code>, <code>:dict()</code> and <code>:tuple()</code> accept <code>{ Sanitizers = ... }</code> as their last argument, and <code>:schema()</code> accepts it in its options. The function receives the whole table, with <code>"list"</code>, <code>"dict"</code>, <code>"tuple"</code> or <code>"schema"</code> as its type. Use it to limit the length of a list sent by a client:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Hotbar&quot;</span><span class="p">):</span><span class="nc">list</span><span class="p">(</span><span class="s2">&quot;Slots&quot;</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">list</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="nc">id</span><span class="p">()</span>
+<span class="kr">end</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nv">Sanitizers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span><span class="w"> </span><span class="nf">assert</span><span class="p">(</span><span class="err">#</span><span class="nv">v</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">10</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Too many slots&quot;</span><span class="p">)</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">})</span>
+</code></pre></div>
+<p>In <a href="#tuple-options">tuples</a> the same table also accepts <code>Index</code>.</p>
 </div>
 <hr />
 <h4 id="primitive-common-types">Primitive &amp; Common Types</h4>
@@ -1354,35 +1814,35 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><code>:bool(key, options?)</code></td>
 <td style="text-align: left;"><code>:bool(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE</code></td>
-<td style="text-align: left;">Standard true/false boolean payload.</td>
+<td style="text-align: left;"><code>true</code> or <code>false</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>bits</code></strong></td>
 <td style="text-align: left;"><code>:bits(key, options?)</code></td>
 <td style="text-align: left;"><code>:bits(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE | WORD | TRIBYTE | DWORD</code></td>
-<td style="text-align: left;">Bitmask layout configuration, boolean array</td>
+<td style="text-align: left;">An array of booleans, one bit each: 8 for <code>BYTE</code>, up to 32 for <code>DWORD</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>char</code></strong></td>
 <td style="text-align: left;"><code>:char(key, options)</code></td>
 <td style="text-align: left;"><code>:char(options)</code></td>
-<td style="text-align: left;"><a href="#lenght-options">Lenght Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE</code></td>
-<td style="text-align: left;">Fixed-length text value string layout.</td>
+<td style="text-align: left;"><a href="#length-options">Length Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE</code></td>
+<td style="text-align: left;">Text of a fixed number of characters, set by <code>Length</code>. Saves the size byte of <code>varchar</code> when every value has the same length, such as a UUID.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>varchar</code></strong></td>
 <td style="text-align: left;"><code>:varchar(key, options?)</code></td>
 <td style="text-align: left;"><code>:varchar(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE | WORD | TRIBYTE | DWORD</code></td>
-<td style="text-align: left;">Variable-length text value string serialization.</td>
+<td style="text-align: left;">Text of any length up to the <code>Size</code> limit: 255 bytes for <code>BYTE</code>, 65,535 for <code>WORD</code>. Its length is written before it.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>buffer</code></strong></td>
 <td style="text-align: left;"><code>:buffer(key, options?)</code></td>
 <td style="text-align: left;"><code>:buffer(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE | WORD | TRIBYTE | DWORD</code></td>
-<td style="text-align: left;">Raw data buffer payload stream embedded directly into the schema.</td>
+<td style="text-align: left;">A <code>buffer</code>, written as it is after its length, with the same limits as <code>varchar</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>enum</code></strong></td>
@@ -1396,14 +1856,14 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><code>:id(key, options?)</code></td>
 <td style="text-align: left;"><code>:id(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: QWORD</code></td>
-<td style="text-align: left;">A unique identifier tracking reference value, comparable to a positive float64.</td>
+<td style="text-align: left;">A unique identifier tracking reference value, comparable to a positive float64. <strong>Whole numbers only, fractions, nan and inf are refused.</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>auto</code></strong></td>
 <td style="text-align: left;"><code>:auto(key, options?)</code></td>
 <td style="text-align: left;"><code>:auto(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a></td>
-<td style="text-align: left;">Dynamic on-demand inference mapping engine based on incoming value types.</td>
+<td style="text-align: left;">Any supported value: numbers, text, booleans, vectors, <code>Color3</code>, <code>CFrame</code> and more. One byte records the type, then the value takes the smallest type that holds it. Use it when the type is not known in advance: a fixed type is smaller and faster. <strong>Allows nan and inf.</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1425,32 +1885,85 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><strong><code>number</code></strong></td>
 <td style="text-align: left;"><code>:number(key, options?)</code></td>
 <td style="text-align: left;"><code>:number(options?)</code></td>
-<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
-<td style="text-align: left;">Standard runtime floating-point or generic numeric scaling allocation. <strong>Allows nan and inf.</strong></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD | DWORD | QWORD</code></td>
+<td style="text-align: left;">Any number, as a <a href="#small-numbers">float</a> of <code>WORD</code> (16 bits), <code>DWORD</code> (32 bits) or <code>QWORD</code> (64 bits). <strong>Allows nan and inf.</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>float</code></strong></td>
 <td style="text-align: left;"><code>:float(key, options?)</code></td>
 <td style="text-align: left;"><code>:float(options?)</code></td>
-<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
-<td style="text-align: left;">Floating point binary layout.</td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD | DWORD | QWORD</code></td>
+<td style="text-align: left;">Floating point binary layout. <code>DWORD</code> keeps about 7 digits, and refuses numbers too big or too small for it. <code>WORD</code> keeps about 3, up to 65,504: see <a href="#small-numbers">Small Numbers</a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>angle</code></strong></td>
+<td style="text-align: left;"><code>:angle(key, options?)</code></td>
+<td style="text-align: left;"><code>:angle(options?)</code></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE | WORD</code></td>
+<td style="text-align: left;">An angle in radians, in steps of 1.4° with <code>BYTE</code> or 0.0055° with <code>WORD</code>. Whole turns are dropped: it reads back from <code>-math.pi</code> to <code>math.pi</code>. <strong>Refuses nan and inf</strong>, and does not accept <code>Round</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>int</code></strong></td>
 <td style="text-align: left;"><code>:int(key, options?)</code></td>
 <td style="text-align: left;"><code>:int(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE | WORD | TRIBYTE | DWORD</code></td>
-<td style="text-align: left;">Signed runtime integer scalar format.</td>
+<td style="text-align: left;">A whole number, positive or negative: from -128 to 127 for <code>BYTE</code>, from -32,768 to 32,767 for <code>WORD</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>uint</code></strong></td>
 <td style="text-align: left;"><code>:uint(key, options?)</code></td>
 <td style="text-align: left;"><code>:uint(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE | WORD | TRIBYTE | DWORD</code></td>
-<td style="text-align: left;">Unsigned runtime integer scalar layout format.</td>
+<td style="text-align: left;">A whole number of 0 or more: up to 255 for <code>BYTE</code>, 65,535 for <code>WORD</code>.</td>
 </tr>
 </tbody>
 </table>
+<hr />
+<h5 id="small-numbers">Small Numbers</h5>
+<p>A <code>WORD</code> float takes 2 bytes. Its precision depends on how big the value is:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Values up to</th>
+<th style="text-align: left;">Error, at most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0.00025</td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">0.004</td>
+</tr>
+<tr>
+<td style="text-align: left;">256</td>
+<td style="text-align: left;">0.0625</td>
+</tr>
+<tr>
+<td style="text-align: left;">2,048</td>
+<td style="text-align: left;">0.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">65,504</td>
+<td style="text-align: left;">16</td>
+</tr>
+</tbody>
+</table>
+<p>It suits directions, velocities, scales and percentages. For positions on a map, whose error should be the same everywhere, use <code>intVec3</code> with <a href="#entry-options"><code>Round</code></a>: <code>{ Size = "WORD", Round = .05 }</code> takes the same 6 bytes and reaches 1,638 studs on each side of the center.</p>
+<p>Bigger values are refused, smaller ones are rounded.</p>
+<p>With <a href="#entry-options"><code>Round</code></a> it still takes 2 bytes, but what is stored is the number of steps, so the limits above apply to <code>value / Round</code>. With <code>Round = .1</code>, steps are exact up to 204.8, coarser after that, and values over 6,550.4 are refused. For fixed steps, an <code>int</code> of size <code>WORD</code> takes the same 2 bytes and keeps every step up to 3,276.7.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">Move</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">()</span>
+<span class="nv">Move</span><span class="p">:</span><span class="nc">floatVec3</span><span class="p">(</span><span class="s2">&quot;Velocity&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- 6 bytes instead of 12</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">angle</span><span class="p">(</span><span class="s2">&quot;Facing&quot;</span><span class="p">)</span><span class="w">                          </span><span class="c1">-- 1 byte instead of 4</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">qcframe</span><span class="p">(</span><span class="s2">&quot;Root&quot;</span><span class="p">)</span><span class="w">                          </span><span class="c1">-- 18 bytes instead of 48</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Changing a Saved Field</p>
+<p>The size and type of a field are part of the layout: use these on new fields, or in a new <a href="#versioning">variant</a>.</p>
+</div>
 <hr />
 <h4 id="vector-classes">Vector Classes</h4>
 <p>Optimized structural dimensions grouped in spatial coordinates.</p>
@@ -1458,7 +1971,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
-<th style="text-align: left;"><code>DictV</code> Syntax</th>
+<th style="text-align: left;"><code>Dict</code> Syntax</th>
 <th style="text-align: left;"><code>List</code> &amp; <code>Tuple</code> Syntax</th>
 <th style="text-align: left;">Configuration Reference</th>
 <th style="text-align: left;">Description</th>
@@ -1469,14 +1982,14 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><strong><code>numberVec2</code></strong></td>
 <td style="text-align: left;"><code>:numberVec2(key, options?)</code></td>
 <td style="text-align: left;"><code>:numberVec2(options?)</code></td>
-<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD | DWORD | QWORD</code></td>
 <td style="text-align: left;">Vector2 data in <a href="#numeric-scalars">number</a>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>floatVec2</code></strong></td>
 <td style="text-align: left;"><code>:floatVec2(key, options?)</code></td>
 <td style="text-align: left;"><code>:floatVec2(options?)</code></td>
-<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD | DWORD | QWORD</code></td>
 <td style="text-align: left;">Vector2 data in <a href="#numeric-scalars">float</a>.</td>
 </tr>
 <tr>
@@ -1497,14 +2010,14 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><strong><code>numberVec3</code></strong></td>
 <td style="text-align: left;"><code>:numberVec3(key, options?)</code></td>
 <td style="text-align: left;"><code>:numberVec3(options?)</code></td>
-<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD | DWORD | QWORD</code></td>
 <td style="text-align: left;">Vector3 data in <a href="#numeric-scalars">number</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>floatVec3</code></strong></td>
 <td style="text-align: left;"><code>:floatVec3(key, options?)</code></td>
 <td style="text-align: left;"><code>:floatVec3(options?)</code></td>
-<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD | DWORD | QWORD</code></td>
 <td style="text-align: left;">Vector3 data in <a href="#numeric-scalars">float</a></td>
 </tr>
 <tr>
@@ -1542,31 +2055,39 @@ Registers a schema instance to the global schema registry using a primary tag id
 <td style="text-align: left;"><code>:brickcolor(key, options?)</code></td>
 <td style="text-align: left;"><code>:brickcolor(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: WORD</code></td>
-<td style="text-align: left;">Serializes a Roblox <code>BrickColor</code> asset token cleanly into memory.</td>
+<td style="text-align: left;">A <code>BrickColor</code>, by its number.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>color3</code></strong></td>
 <td style="text-align: left;"><code>:color3(key, options?)</code></td>
 <td style="text-align: left;"><code>:color3(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: BYTE</code></td>
-<td style="text-align: left;">Standard Roblox <code>Color3</code> RGB color representation format.</td>
+<td style="text-align: left;">A <code>Color3</code>, one byte per channel (0 to 255). It does not accept <code>Round</code>.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>cframe</code></strong></td>
 <td style="text-align: left;"><code>:cframe(key, options?)</code></td>
 <td style="text-align: left;"><code>:cframe(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
-<td style="text-align: left;">Full allocation for <code>CFrame</code>.</td>
+<td style="text-align: left;">A <code>CFrame</code>: position and full rotation matrix. <code>Round</code> applies to the position only. <strong>Refuses nan and inf.</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong><code>lcframe</code></strong></td>
 <td style="text-align: left;"><code>:lcframe(key, options?)</code></td>
 <td style="text-align: left;"><code>:lcframe(options?)</code></td>
 <td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD | QWORD</code></td>
-<td style="text-align: left;">Light-weight variant for <code>CFrame</code>.</td>
+<td style="text-align: left;">A <code>CFrame</code> in less space: position and a compressed rotation, slightly less precise. <code>Round</code> applies to the position only. <strong>Refuses nan and inf.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>qcframe</code></strong></td>
+<td style="text-align: left;"><code>:qcframe(key, options?)</code></td>
+<td style="text-align: left;"><code>:qcframe(options?)</code></td>
+<td style="text-align: left;"><a href="#entry-options">Entry Options</a><br><a href="#tuple-options">Tuple Options</a><br><code>Size: DWORD</code></td>
+<td style="text-align: left;">A <code>CFrame</code> in 18 bytes, for data sent often: position as in <code>lcframe</code>, rotation within 0.01°. <strong>Refuses nan and inf</strong>, and does not accept <code>Round</code>.</td>
 </tr>
 </tbody>
 </table>
+<p>A <code>CFrame</code> takes 48 bytes with <code>cframe</code>, 28 with <code>lcframe</code> and 18 with <code>qcframe</code>.</p>
 <hr />
 <h2 id="options-objects">Options Objects</h2>
 <h3 id="versioning"><code>Versioning</code></h3>
@@ -1591,10 +2112,89 @@ Registers a schema instance to the global schema registry using a primary tag id
 <li>Allows you to safely decode binary payloads packed with legacy engine configurations or restrict dynamic parsing blocks to a specific engine level.</li>
 <li>When omitted, defaults to the newest and highest performance engine tier available within the framework environment.</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Engine</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>2</code></td>
+<td style="text-align: left;">Default <em>(since Release-7)</em></td>
+<td style="text-align: left;">3 to 5 times faster than Engine 1 on large saves (<a href="../Performance/#between-versions">measured</a>), smaller <code>Nested</code> payloads, and fields a schema does not know are found anywhere, dictionaries inside lists included.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>1</code></td>
+<td style="text-align: left;">Supported</td>
+<td style="text-align: left;">Every payload written with it still loads. Use <code>Engine = 1</code> to write for a PackIt that does not have Engine 2.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Updating From Engine 1</p>
+<p>A PackIt without Engine 2 <strong>cannot read</strong> Engine 2 payloads. While an update rolls out, old servers are still running: if they share saved data, MemoryStores or messages with the new ones, they will fail to load what the new servers write.</p>
+<p>To avoid it, first publish the new PackIt while writing with <code>Engine = 1</code>, then remove the option once no old server is left. Remotes do not need this, server and client always run the same version.</p>
+</div>
+<hr />
+<h3 id="changing-a-schema">Changing a Schema</h3>
+<p>While an update rolls out, servers on the older schema keep running and can load what the newer ones save. If they saved it again, whatever they do not know would be lost. So a schema refuses data it cannot fully hold:</p>
+<ul>
+<li>A payload whose <code>Engine</code> or <code>Variant</code> it does not know.</li>
+<li>With <code>Nested</code>, fields after the ones it knows, also inside lists and embedded schemas. Data with <strong>fewer</strong> fields, written before they existed, loads with their <code>Default</code>.</li>
+<li>With <code>Flat</code>, bytes left after the last field it knows, at the end of the payload or of an embedded schema. <code>Flat</code> has no lengths, so a field added anywhere else reads as wrong values or a corruption error instead, and <code>ReadOnly</code> cannot read it. Use <code>Nested</code> for saved data.</li>
+</ul>
+<p>The error is recognized by <a href="#isnewer"><code>PackIt.isNewer()</code></a>. Do not save the data on that server: send the player to an updated one, for example. <code>ReadOnly = true</code> in <a href="#serialization">Serialization</a> reads it anyway, to show it.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Change</th>
+<th style="text-align: left;">What it takes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Add a field</td>
+<td style="text-align: left;">Nothing with <code>Nested</code>: put it at the end of its dictionary, with a <code>Default</code>. <code>Flat</code> needs a new <a href="#variant"><code>:Variant()</code></a>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Remove a field</td>
+<td style="text-align: left;">Keep its line and add <code>Removed = true</code> to its options. No variant needed, also with <code>Flat</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Change a field's type</td>
+<td style="text-align: left;">A new <a href="#variant"><code>:Variant()</code></a> that declares it again. With <code>Nested</code>, data whose types changed without one is refused.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">Outfit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">PackIt</span><span class="p">.</span><span class="nf">dict</span><span class="p">(</span><span class="s2">&quot;Outfit&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">varchar</span><span class="p">(</span><span class="s2">&quot;Name&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Likes&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Removed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- Was in use, now hidden</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">uint</span><span class="p">(</span><span class="s2">&quot;Views&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">Default</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="c1">-- Added after it</span>
+<span class="w">    </span><span class="p">:</span><span class="nc">Build</span><span class="p">()</span>
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Removed Fields</p>
+<ul>
+<li>They are never in your data: <code>:Load()</code> and <code>:Template()</code> leave them out, and <code>StrictPayload</code> refuses them.</li>
+<li>Fields are stored by position, so a removed field keeps its place. It is written with its <code>Default</code>, or the cheapest valid value of its type: a few bytes. With <code>Nested</code>, nothing is written while it is the last field of its dictionary.</li>
+<li>Add new fields after it, never in its place.</li>
+<li>A new field can take the name of a removed one in the same variant: it gets a new place, old data does not fill it. Declaring a removed field again in a later <a href="#variant"><code>:Variant()</code></a> brings it back in its place.</li>
+<li>Engine 1 cannot write a schema where a new field took a removed field's name.</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Flat</p>
+<p><code>Flat</code> has no lengths, so an older schema cannot tell that fields were added: it reads what it knows and drops the rest. Any added field needs a new variant with <code>Flat</code>.</p>
+</div>
 <hr />
 <h3 id="serialization"><code>Serialization</code></h3>
 <p>The <code>Serialization</code> configuration object dictates explicit layout compilation, structural format modes, and performance optimization flags applied during the binary serialization process.</p>
 <div class="highlight"><pre><span></span><code><span class="kr">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nc">Serialization</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nc">StrictPayload</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">ReadOnly</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">SkipSanitize</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Compress</span><span class="p">:</span><span class="w"> </span><span class="nc">Compression</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Variant</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
@@ -1604,7 +2204,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Performance Optimization</p>
-<p>Setting <code>SkipSanitize</code> to <code>true</code> reduces processing duration by up to <strong>50%</strong>. Use this flag when working with trusted data payloads that contain all required fields and do not require schema validation.</p>
+<p>Setting <code>SkipSanitize</code> to <code>true</code> reduces processing duration by up to about <strong>60%</strong>. Use this flag when working with trusted data payloads that contain all required fields and do not require schema validation.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Inherited Behavior &amp; Fallbacks</p>
@@ -1614,10 +2214,20 @@ Registers a schema instance to the global schema registry using a primary tag id
 <p><strong><code>Mode</code></strong> <em>(string, optional)</em> Configures the physical memory layout alignment structure of the resulting binary buffer. Currently supports the following structural layouts (with expansion support planned for future modes):</p>
 <ul>
 <li><code>Flat</code> <em>(Default)</em>: Packs all data inline, restricting subsequent structural modifications to the very end of the buffer. This maximizes encoding efficiency and minimizes footprint, making it ideal for high-performance, ephemeral runtime data such as remote network events.</li>
-<li><code>Nested</code>: Isolates individual dictionaries with distinct structural boundaries, allocating space for new properties to be appended to any nested object layer. This layout is highly optimized for persistent data stores that continuously evolve over time.</li>
+<li><code>Nested</code>: Isolates individual dictionaries with distinct structural boundaries, allocating space for new properties to be appended to any nested object layer. This layout is highly optimized for persistent data stores that continuously evolve over time. In Engine 2 it costs about 5% more bytes than <code>Flat</code> before compression, measured on a large player profile.</li>
 </ul>
+<div class="admonition info">
+<p class="admonition-title">How Engine 2 Stores Lengths</p>
+<p>In <code>Nested</code>, each dictionary, tuple and embedded schema starts with its length in bytes, so a schema can tell where one ends and find fields it does not know. Lists start with their number of items only: their items carry their own lengths. Lengths and counts take 1 byte under 255, 3 bytes under 65,535, and 7 above. <code>Flat</code> writes no lengths, only the counts of lists.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Reading Newer Data With an Older Schema</p>
+<p>With <code>Nested</code>, a schema refuses fields it does not know, instead of losing them when the data is saved again. See <a href="#changing-a-schema">Changing a Schema</a>.</p>
+</div>
 <p><strong><code>Compress</code></strong> <em>(<a href="#compression">Compression</a>, optional)</em> Defines the downstream compression strategy or threshold layer applied to the binary stream.</p>
-<p><strong><code>SkipSanitize</code></strong> <em>(boolean, optional)</em> Skips the sanitization pipeline unless you are loading legacy data via <code>:Load()</code> that requires merging with the latest available variant.</p>
+<p><strong><code>SkipSanitize</code></strong> <em>(boolean, optional)</em> Skips the sanitization pipeline unless you are loading legacy data via <code>:Load()</code> that requires merging with the latest available variant. Embedded schemas follow it unless their <code>:schema()</code> options set it.</p>
+<p><strong><code>StrictPayload</code></strong> <em>(boolean, optional)</em> Errors when a table contains keys that are not in the schema, instead of leaving them out. It has no effect with <code>SkipSanitize</code>. Embedded schemas follow it unless their <code>:schema()</code> options set it.</p>
+<p><strong><code>ReadOnly</code></strong> <em>(boolean, optional)</em> For <a href="#load"><code>:Load()</code></a> and <a href="#deserialize"><code>:Deserialize()</code></a>: reads data from a newer schema, leaving out what this schema does not know. The result is frozen, and <a href="#serialize"><code>:Serialize()</code></a> and <a href="#bytes"><code>:Bytes()</code></a> refuse it, also a <code>table.clone</code> of it. <a href="#isreadonly"><code>PackIt.isPartial()</code></a> tells whether something was left out. Use it to show data, never to save it.</p>
 <p><strong><code>Variant</code></strong> <em>(number, optional)</em> from <a href="#versioning"><code>Versioning</code></a>.</p>
 <p><strong><code>Engine</code></strong> <em>(number, optional)</em> from <a href="#versioning"><code>Versioning</code></a>.</p>
 <hr />
@@ -1626,8 +2236,9 @@ Registers a schema instance to the global schema registry using a primary tag id
 <hr />
 <h4 id="entry-options"><code>Entry Options</code></h4>
 <p>The primary baseline configuration tracking numeric ranges, sanitization, scaling boundaries, and precision adjustments.</p>
-<div class="highlight"><pre><span></span><code><span class="kr">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nc">Entry</span><span class="w"> </span><span class="nc">OptionsOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="kr">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nc">EntryOptions</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nc">Sanitizers</span><span class="p">:</span><span class="w"> </span><span class="nc">Sanitizers</span><span class="err">?</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Removed</span><span class="p">:</span><span class="w"> </span><span class="nc">boolean</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Round</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Default</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Size</span><span class="p">:</span><span class="w"> </span><span class="nc">Sizes</span><span class="err">?</span>
@@ -1635,18 +2246,36 @@ Registers a schema instance to the global schema registry using a primary tag id
 </code></pre></div>
 <p><strong>Fields</strong></p>
 <p><strong><code>Sanitizers</code></strong> <em>(<a href="#sanitizers">Sanitizers</a>, optional)</em>: A processing pipeline invoked to clean or adjust the incoming value.</p>
-<p><strong><code>Round</code></strong> <em>(number, optional)</em>: Specifies a decimal precision scale multiplier. It converts floating-point decimals into integers during serialization by multiplying the value (and divides it back upon deserialization). This allows you to store precise decimal values inside compact integer layouts (like <code>uint</code> or <code>int</code>), bypassing heavy float footprints.</p>
+<p><strong><code>Round</code></strong> <em>(number, optional)</em>: The step to round the value to. The value is divided by <code>Round</code> and stored as a whole number, then multiplied back when read: <code>Round = .01</code> keeps 2 decimals. This allows you to store precise decimal values inside compact integer layouts (like <code>uint</code> or <code>int</code>), bypassing heavy float footprints.</p>
+<ul>
+<li><code>Size</code> limits the <strong>stored</strong> number: an <code>int</code> of size <code>WORD</code> with <code>Round = .01</code> goes from -327.68 to 327.67.</li>
+<li>The space is saved with <code>int</code> and <code>uint</code>: <code>0.25</code> with <code>Round = .01</code> is stored as <code>25</code>. A <code>float</code> or <code>number</code> keeps its size, <code>Round</code> only snaps it to the step. On a <code>WORD</code> float it also changes the range: see <a href="#small-numbers">Small Numbers</a>.</li>
+<li>Custom <code>Sanitizers</code> receive the real value, not the stored one.</li>
+<li>Values are rounded when written: a table given to <a href="#load"><code>:Load()</code></a> keeps them as they are.</li>
+<li>Values read back are float products (<code>3 * .1</code> is <code>0.30000000000000004</code>), compare them with a tolerance.</li>
+<li>Works on numbers, vectors and <code>auto</code>, and on the position of <code>cframe</code> and <code>lcframe</code> (their rotation is kept as it is).</li>
+<li>The step must be a positive number. Another type or step errors when the field is declared.</li>
+</ul>
 <p><strong><code>Default</code></strong> <em>(any, optional)</em>: The initial or placeholder value assigned if no runtime input is supplied.</p>
+<p><strong><code>Removed</code></strong> <em>(boolean, optional)</em>: The field is no longer used, but keeps its place in the layout. See <a href="#changing-a-schema">Changing a Schema</a>. Every entry and structure accepts it.</p>
 <p><strong><code>Size</code></strong> <em>(<a href="#sizes">Sizes</a>, optional)</em>: Dictates the primitive bit-budget footprint. Defaults to the minimum allocable layer if omitted.</p>
 <hr />
-<h4 id="lenght-options"><code>Lenght Options</code></h4>
-<p>Configures explicit, fixed-length allocation structures—primarily utilized by strict char array boundaries (<code>:char</code>).</p>
+<h4 id="length-options"><code>Length Options</code></h4>
+<p>The options of <code>:char</code>, a text of fixed length.</p>
 <p><strong>Fields</strong></p>
 <p><strong><code>Fields</code></strong> inherited from <a href="#entry-options">Entry Options</a></p>
-<p><strong><code>Lenght</code></strong> <em>(number)</em>: Enforces an explicit, fixed allocation boundary (e.g., number of sequential string characters allocated directly to the byte payload structure).</p>
+<p><strong><code>Length</code></strong> <em>(number)</em>: How many characters the text holds. Longer texts are refused. A <code>:char</code> without it errors when it is declared.</p>
+<div class="admonition note">
+<p class="admonition-title">Spelling</p>
+<p><code>Lenght</code>, the spelling of earlier releases, is still accepted.</p>
+</div>
 <hr />
 <h4 id="enum-options"><code>Enum Options</code></h4>
 <p>Configures categorical sets, indexing references, or Roblox Enum arrays to pack integer identifiers efficiently.</p>
+<div class="admonition bug">
+<p class="admonition-title">Arrays of <code>EnumItem</code> in Engine 1</p>
+<p>With Engine 1, an array of <code>EnumItem</code> as <code>Values</code> can return the wrong item: the item's own <code>Value</code> is written, but it is read back as a position in the array. Engine 2 writes the position, and returns the right item. A Roblox <code>Enum</code> or an array of strings is not affected.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Critical Persistence Rule: Appending to Literal String Arrays</p>
 <p>When configuring <code>Values</code> using a literal array of strings (<code>{string}</code>), the serialization engine internally maps each Entry Options to its sequential integer index. </p>
@@ -1654,7 +2283,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 </div>
 <p><strong>Fields</strong></p>
 <p><strong><code>Fields</code></strong> inherited from <a href="#entry-options">Entry Options</a></p>
-<p><strong><code>Values</code></strong> <em>(Enum | {string})</em>: The explicit master lookup definitions list (such as a Roblox native <code>Enum</code> category or an array of literal state strings).</p>
+<p><strong><code>Values</code></strong> <em>(Enum | {string | EnumItem})</em>: The explicit master lookup definitions list (such as a Roblox native <code>Enum</code> category, an array of literal state strings, or an array of <code>EnumItem</code>). <code>Default</code> must be one of them.</p>
 <hr />
 <h4 id="tuple-options"><code>Tuple Options</code></h4>
 <p>Configures explicit indexing for tuple entries, which is particularly useful when defining variants.</p>
@@ -1666,8 +2295,8 @@ Registers a schema instance to the global schema registry using a primary tag id
 </ul>
 </div>
 <p><strong>Fields</strong></p>
-<p><strong><code>Fields</code></strong> inherited from <a href="#entry-options">Entry Options</a>, <a href="#lenght-options">Lenght Options</a> or <a href="#enum-options">Enum Options</a> depending on the method you are invoking.</p>
-<p><strong><code>Index</code></strong> <em>(number, optional)</em>: Explicits where</p>
+<p><strong><code>Fields</code></strong> inherited from <a href="#entry-options">Entry Options</a>, <a href="#length-options">Length Options</a> or <a href="#enum-options">Enum Options</a> depending on the method you are invoking.</p>
+<p><strong><code>Index</code></strong> <em>(number, optional)</em>: Explicits the position of the entry in the tuple. If omitted, it is the one after the last entry defined.</p>
 <hr />
 <h3 id="core-definition-blocks">Core Definition Blocks</h3>
 <p>The fundamental baseline types supporting the options blocks detailed above.</p>
@@ -1675,7 +2304,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 <h4 id="compression"><code>Compression</code></h4>
 <p>The <code>Compression</code> configuration object defines post-processing compression rules applied immediately before finalizing a binary payload buffer, wrapper-enforcing Roblox's internal buffer compression algorithms via <a href="https://create.roblox.com/docs/reference/engine/classes/EncodingService">EncodingService</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="kr">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nc">Compression</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nc">Type</span><span class="p">:</span><span class="w"> </span><span class="nc">Enum</span><span class="p">.</span><span class="nc">CompressionAlgorithm</span><span class="p">,</span>
+<span class="w">    </span><span class="nc">Type</span><span class="p">:</span><span class="w"> </span><span class="nc">Enum</span><span class="p">.</span><span class="nc">CompressionAlgorithm</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Threshold</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span><span class="p">,</span>
 <span class="w">    </span><span class="nc">Level</span><span class="p">:</span><span class="w"> </span><span class="nc">number</span><span class="err">?</span>
 <span class="p">}</span>
@@ -1689,7 +2318,7 @@ Registers a schema instance to the global schema registry using a primary tag id
 <p>Compression routines act as an automated final layer wrapped cleanly around the data lifecycle. The algorithm is invoked at the <strong>absolute end</strong> of the serialization pipeline (after all structures, options, and variants have been packed) and executes automatically at the <strong>absolute start</strong> of the deserialization process before unpacking any data.</p>
 </div>
 <p><strong>Fields</strong></p>
-<p><strong><code>Type</code></strong> <em>(<a href="https://create.roblox.com/docs/reference/engine/enums/CompressionAlgorithm">Enum.CompressionAlgorithm</a>)</em> Specifies the core algorithm used to compress the serialized buffer. This maps directly to Roblox's native compression options. Defaults with <code>Enum.CompressionAlgorithm.Zstd</code>.</p>
+<p><strong><code>Type</code></strong> <em>(<a href="https://create.roblox.com/docs/reference/engine/enums/CompressionAlgorithm">Enum.CompressionAlgorithm</a>, optional)</em> Specifies the core algorithm used to compress the serialized buffer. This maps directly to Roblox's native compression options. Defaults to <code>Enum.CompressionAlgorithm.Zstd</code>, so <code>Compress = {}</code> is enough to enable it.</p>
 <p><strong><code>Level</code></strong> <em>(number, optional)</em> Sets the algorithmic compression intensity/effort tier. </p>
 <ul>
 <li>Higher levels produce smaller byte sizes at the cost of increased CPU compression overhead.</li>
@@ -1701,16 +2330,22 @@ Registers a schema instance to the global schema registry using a primary tag id
 <h4 id="sanitizers"><strong><code>Sanitizers</code></strong></h4>
 <p><div class="highlight"><pre><span></span><code><span class="kr">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nc">Sanitizers</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">((</span><span class="nc">value</span><span class="p">:</span><span class="w"> </span><span class="nc">any</span><span class="p">,</span><span class="w"> </span><span class="nc">type</span><span class="p">:</span><span class="w"> </span><span class="nc">string</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">any</span><span class="err">?</span><span class="p">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nc">Sanitizers</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
-An array mapping processing functions or recursive nested groups. Each sanitizer function accepts the current runtime <code>value</code> along with its layout <code>type</code> identifier string, and can return a newly mutated or sanitized variant value to proceed down the serialization chain. You can also assert values, if nil is returned it will attempt to set the default value, if present.</p>
+An array mapping processing functions or recursive nested groups. Each sanitizer function accepts the current runtime <code>value</code> along with its layout <code>type</code> identifier string, and can return a newly mutated or sanitized variant value to proceed down the serialization chain. You can also assert values: an error rejects the whole payload. If <code>nil</code> is returned, the value is kept as it is, so a function that only checks does not need to return anything.</p>
+<p>To replace a bad value with a default, return it:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">function</span><span class="p">(</span><span class="nv">v</span><span class="p">,</span><span class="w"> </span><span class="nv">t</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">v</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="kr">end</span>
+<span class="kr">end</span>
+</code></pre></div>
 <hr />
 <h4 id="sizes"><strong><code>Sizes</code></strong></h4>
-<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">Sizes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;BYTE&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;DWORD&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;QWORD&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kr">type</span><span class="w"> </span><span class="nc">Sizes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;BYTE&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;WORD&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;TRIBYTE&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;DWORD&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="s2">&quot;QWORD&quot;</span>
 </code></pre></div>
-<p>When we talk about objects with multiple values (<code>:cframe</code>, <code>:intVec3</code>, ...), the size is intended to be the allocated space for each one of these, or the max ammount of values that the type can handle (<code>:enum</code>, <code>:char</code>)</p>
+<p>When we talk about objects with multiple values (<code>:cframe</code>, <code>:intVec3</code>, ...), the size is intended to be the allocated space for each one of these, or the max amount of values that the type can handle (<code>:enum</code>, <code>:char</code>)</p>
 <p>Defines the absolute byte limits assigned to structural memory fields:</p>
 <ul>
 <li><code>"BYTE"</code>: 8-bit type allocation.</li>
 <li><code>"WORD"</code>: 16-bit type allocation.</li>
+<li><code>"TRIBYTE"</code>: 24-bit type allocation.</li>
 <li><code>"DWORD"</code>: 32-bit type allocation (Double Word).</li>
 <li><code>"QWORD"</code>: 64-bit maximum type allocation (Quad Word).</li>
 </ul>
